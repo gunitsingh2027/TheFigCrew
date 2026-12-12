@@ -197,7 +197,7 @@ html:not(.first) .loader{display:none}
 .foot li a{color:rgba(255,255,255,.82);transition:color .3s}
 .foot li a:hover{color:var(--amber)}
 .foot .say{font-size:clamp(26px,2.4vw,38px);font-weight:600;letter-spacing:-.02em;line-height:1.15;max-width:16ch;margin:0 0 28px}
-.foot .huge{font-size:clamp(36px,9.4vw,190px);font-weight:600;letter-spacing:-.05em;line-height:.8;white-space:nowrap;margin-top:clamp(64px,8vw,140px);background:var(--sunrise);-webkit-background-clip:text;background-clip:text;color:transparent;transform:translateY(.12em);user-select:none}
+.foot .huge{font-size:clamp(36px,9.4vw,190px);font-weight:600;letter-spacing:-.05em;line-height:1.05;white-space:nowrap;text-align:center;margin-top:clamp(56px,7vw,120px);padding:0 0 .14em;background:var(--sunrise);-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none}
 .foot .legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;padding-block:28px;border-top:1px solid rgba(255,255,255,.1);margin-top:72px;font-size:14px;color:rgba(255,255,255,.5)}
 .foot .legal a:hover{color:#fff}
 .soc{display:flex;gap:10px}
