@@ -48,6 +48,7 @@ def BOOK(cls=''): return btn('Book a discovery call', 'contact.html', cls)
 WA_NUM = '+91 97112 93173'
 WA = 'https://wa.me/919711293173'
 EMAIL = 'hello@thefigcrew.com'
+INDEXABLE = False  # flip to True when content is ready for search engines
 SOCIAL = [('linkedin', 'https://www.linkedin.com/company/thefigcrew/', 'LinkedIn'),
           ('instagram', 'https://www.instagram.com/thefig.crew/', 'Instagram'),
           ('facebook', 'https://www.facebook.com/profile.php?id=61586783489893', 'Facebook')]
@@ -69,6 +70,7 @@ def head(title, desc, search):
 <title>{title}</title>
 <meta name="claude:search" content="{H.escape(search)}">
 <meta name="description" content="{H.escape(desc)}">
+{'' if INDEXABLE else '<meta name="robots" content="noindex, nofollow">'}
 <meta name="theme-color" content="#F4F2EE">
 <meta property="og:title" content="{H.escape(title)}">
 <meta property="og:description" content="{H.escape(desc)}">
