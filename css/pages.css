@@ -307,7 +307,7 @@
 .member .in .rl{color:var(--deep);font-weight:600;font-size:15px}
 .member .in p{color:var(--g600);font-size:16px;margin-top:8px}
 .member .in .ln{margin-top:14px}
-@media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:1000px){.team{grid-template-columns:repeat(2,minmax(0,1fr))}.member:last-child{grid-column:1/-1}.member:last-child .ph{aspect-ratio:16/9}}
 @media(max-width:600px){.team{grid-template-columns:minmax(0,1fr)}}
 
 /* Contact */

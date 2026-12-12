@@ -216,7 +216,7 @@ def process():
 </div></div><div class="hbar"><i></i></div></section>'''
 
 def stats():
-    rows = [('5', 'Founders in the room, every time', ''), ('4', 'Steps from stuck to unstoppable', ''), ('1', 'Breakthrough we chase first', 'g'), ('0', 'Fluff. Ever.', '')]
+    rows = [('3', 'Founders in the room, every time', ''), ('4', 'Steps from stuck to unstoppable', ''), ('1', 'Breakthrough we chase first', 'g'), ('0', 'Fluff. Ever.', '')]
     s = ''.join(f'<div class="stat" data-reveal><span class="v num {g}" data-count="{v}">{v}</span><p>{t}</p></div>' for v, t, g in rows)
     return f'''<section class="sec tight"><div class="wrap">
 <div class="head" style="margin-bottom:56px"><div><span class="over" data-reveal>The Fig Crew, by the numbers</span><h2 class="h2" data-split>A crew of senior operators who roll up their sleeves.</h2></div>
@@ -465,15 +465,15 @@ page('about.html', 'about.html', 'About · The Fig Crew',
      'About page for The Fig Crew: founding story, mission and vision, values, the hornbill mascot Figaro and why a hornbill, and a we-are-we-aren’t list. Warm orange brand on paper and ink.', about)
 
 # ============================================================ TEAM
-TEAM = [('Founder name', 'Co-founder · Strategy'), ('Founder name', 'Co-founder · Marketing'), ('Founder name', 'Co-founder · Technology'), ('Founder name', 'Co-founder · Operations'), ('Founder name', 'Co-founder · Growth')]
+TEAM = [('Mohit Handa', 'Co-founder', 'MH'), ('Gaurav Bhatt', 'Co-founder', 'GB'), ('Gunit Singh', 'Co-founder', 'GS')]
 def team_cards():
-    return ''.join(f'''<article class="member" data-reveal data-tilt><div class="ph">{bloom('', 'x', ['rgba(255,255,255,.22)'] * 4 if k % 3 != 2 else None)}<span class="ini">{"FC"}</span><span class="soon">Photo coming</span></div>
-<div class="in"><h3>{n}</h3><span class="rl">{r}</span><p>Short bio: what they’ve built, where they’ve worked, and the problem they love solving.</p><a class="link ln" href="https://www.linkedin.com/company/thefigcrew/">{ic('linkedin')}LinkedIn</a></div></article>''' for k, (n, r) in enumerate(TEAM))
-team = phero('The crew', 'Five founders in the room. <span class="pill">Every time.</span>',
+    return ''.join(f'''<article class="member" data-reveal data-tilt><div class="ph">{bloom('', 'x', ['rgba(255,255,255,.22)'] * 4 if k % 3 != 2 else None)}<span class="ini">{i}</span><span class="soon">Photo coming</span></div>
+<div class="in"><h3>{n}</h3><span class="rl">{r}</span><p>Short bio: what they’ve built, where they’ve worked, and the problem they love solving.</p><a class="link ln" href="https://www.linkedin.com/company/thefigcrew/">{ic('linkedin')}LinkedIn</a></div></article>''' for k, (n, r, i) in enumerate(TEAM))
+team = phero('The crew', 'Three founders in the room. <span class="pill">Every time.</span>',
              'No pitch team that disappears after the contract. The people you meet are the people who do the work.', BOOK(),
              '<img class="art figaro" src="assets/figaro-thumbs-up.webp" alt="Figaro giving a thumbs-up" width="380" height="380" data-pop>', crop=False) + f'''
 <section class="sec tight" style="padding-top:0"><div class="wrap"><div class="team">{team_cards()}</div>
-<p class="sample">Placeholder profiles. Names, photos, roles and bios to be added.</p></div></section>
+<p class="sample">Photos, roles and bios to be added.</p></div></section>
 <section class="sec dark" data-nav="dark"><div class="wrap">
 <div class="head"><div><span class="over" data-reveal>How the crew works</span><h2 class="h2" data-split>We, not I.</h2></div><p class="lead" data-reveal>We’re a crew. We sit beside you, not above you.</p></div>
 <div class="grid g3">
