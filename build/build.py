@@ -281,7 +281,7 @@ home = f'''<section class="hero" id="top">
 <div class="hero-art"><div style="width:100%;height:100%;position:relative">{bloom('', 'pt', label='').replace('<svg class=""', '<svg id="heroBloom"')}{spark('left:16%;top:18%')}{spark('right:30%;bottom:14%;width:22px')}</div></div>
 <div class="wrap"><div class="txt">
 <span class="over" data-reveal>Growth advisors for founders</span>
-<h1 class="display" data-split>Every business has a <span class="pill">breakthrough</span> in it.</h1>
+<h1 class="display" data-split>Scalable <span class="pill">Growth</span> for Stalled Businesses.</h1>
 <p class="lead" data-reveal>We find what’s holding your growth back, then build the strategy, marketing, technology and automation to fix it. Side by side, until it works.</p>
 <div class="acts" data-reveal>{BOOK()}{btn('Find your stuck point', '#diag', 'ghost', 'arrow-down')}</div>
 <div class="meta" data-reveal><span>{ic('users')}Founders in the room, every time</span><span>{ic('target')}Measured in revenue, not reports</span></div>
