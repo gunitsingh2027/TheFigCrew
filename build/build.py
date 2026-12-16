@@ -406,7 +406,7 @@ SP = {
         ('Is there a minimum ad budget?', 'There’s no fixed minimum. If a budget is too small to learn from, we’ll say so, and suggest where else the money would work harder.'),
         ('How do you work with influencers?', 'We find creators who fit your buyer, brief them clearly and track what each one brings in, so you renew the ones that sell.'),
         ('How do you report?', 'One live dashboard and a monthly review: spend, leads, customers and revenue by channel, plus what we’re changing next.')]),
- 'content.html': dict(media=('1612548403247-aa2873e9422d', 'A professional camera on a tripod, ready for a shoot', 'Made to sell'),
+ 'content.html': dict(media=('1757845524683-611470b2d7ce', 'A filmmaker’s desk with cameras, lenses and editing monitors', 'Made to sell'),
    over='Content production', title='Content that does the <span class="pill">selling.</span>',
    lead='Words, reels and video built around what your buyers need to hear before they say yes. Made to move the numbers, not just fill a calendar.',
    signs=['We post every day. Nothing comes of it.', 'Our content looks nice, but sales never uses it.', 'We can’t keep up with what social needs.'],
