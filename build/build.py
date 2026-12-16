@@ -59,6 +59,7 @@ def btn(text, href, cls='', arrow='arrow-right', mag=True):
 def BOOK(cls=''): return btn('Book a discovery call', 'contact.html', cls)
 WA = 'https://wa.me/919711293173?text=' + 'Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business.'
 EMAIL = 'hello@thefigcrew.com'
+ASSET_V = '20261216'  # bump when CSS/JS change so browsers fetch fresh files
 INDEXABLE = False  # flip to True when content is ready for search engines
 SOCIAL = [('linkedin', 'https://www.linkedin.com/company/thefigcrew/', 'LinkedIn'),
           ('instagram', 'https://www.instagram.com/thefig.crew/', 'Instagram'),
@@ -97,8 +98,8 @@ def head(title, desc, search):
 <link rel="apple-touch-icon" href="assets/apple-touch-icon-180.png">
 <link rel="preload" href="fonts/figtree-600.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://images.unsplash.com">
-<link rel="stylesheet" href="css/site.css">
-<link rel="stylesheet" href="css/pages.css">
+<link rel="stylesheet" href="css/site.css?v={ASSET_V}">
+<link rel="stylesheet" href="css/pages.css?v={ASSET_V}">
 <script>{{const h=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){{h.classList.add('js');try{{if(!sessionStorage.getItem('tfc-seen'))h.classList.add('first');if(sessionStorage.getItem('tfc-nav')==='1')h.classList.add('arriving')}}catch(e){{}}}}}}</script>
 </head>
 <body>
@@ -134,7 +135,7 @@ def footer():
 <script src="js/gsap.min.js"></script>
 <script src="js/ScrollTrigger.min.js"></script>
 <script src="js/lenis.min.js"></script>
-<script src="js/site.js"></script>
+<script src="js/site.js?v={ASSET_V}"></script>
 </body>
 </html>
 '''
