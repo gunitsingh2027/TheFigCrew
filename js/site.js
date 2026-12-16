@@ -156,6 +156,13 @@ function reveals(){
   const stairs = $$('#stairs .stair');
   if (stairs.length) G.from(stairs, { scaleY: 0, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: .12, scrollTrigger: { trigger: '#stairs', start: 'top 80%', once: true } });
   $$('[data-pop]').forEach(el => G.from(el, { scale: .6, rotation: -12, opacity: 0, duration: 1.2, ease: 'elastic.out(1,.6)', scrollTrigger: { trigger: el, start: 'top 85%', once: true } }));
+  $$('.spark').forEach((el, i) => G.to(el, { rotation: 90, scale: .82, duration: 2.6 + (i % 3) * .7, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * .3 }));
+  $$('[data-ring]').forEach(el => {
+    const c = $('circle', el); const len = 2 * Math.PI * 80;
+    G.set(c, { strokeDasharray: len, strokeDashoffset: len });
+    G.to(c, { strokeDashoffset: 0, duration: 2, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
+    G.to(el, { rotation: el.dataset.ring === 'ccw' ? -120 : 120, ease: 'none', scrollTrigger: { trigger: el.parentElement, start: 'top bottom', end: 'bottom top', scrub: true } });
+  });
 }
 
 /* ---------- Hero bloom ---------- */
@@ -181,7 +188,7 @@ function bloomStory(){
   mm.add({ d: '(min-width: 760px)', m: '(max-width: 759px)' }, c => {
     const k = c.conditions.d ? 62 : 44;
     pts.forEach((p, i) => G.set(p, { x: dirs[i][0] * k, y: dirs[i][1] * k, rotation: [-50, 40, -40, 50][i], scale: .78, transformOrigin: '50% 50%' }));
-    const tl = G.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: '+=230%', pin: true, scrub: 1, anticipatePin: 1 } });
+    const tl = G.timeline({ scrollTrigger: { trigger: s, start: 'top top', end: '+=230%', pin: true, scrub: 1, anticipatePin: 1, onToggle: st => nav && nav.classList.toggle('story-hide', st.isActive) } });
     tl.from(labs, { opacity: 0, y: 20, stagger: .05, duration: .25 }, 0)
       .to(pts, { x: 0, y: 0, rotation: 0, scale: 1, duration: 1, ease: 'power2.inOut', stagger: .04 }, .35)
       .to(labs, { opacity: 0, scale: .9, duration: .3, stagger: .03 }, .75)
@@ -200,7 +207,7 @@ function stackCards(){
   $$('.stack-cards').forEach(w => {
     const cards = $$('.scard', w);
     cards.forEach((c, i) => { if (i === cards.length - 1) return;
-      G.to(c, { scale: .9 + i * .015, filter: 'brightness(.93)', ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top bottom', end: 'top 25%', scrub: true } });
+      G.to(c, { scale: .94 + i * .01, ease: 'none', scrollTrigger: { trigger: cards[i + 1], start: 'top 85%', end: 'top 20%', scrub: true } });
     });
   });
 }
@@ -294,7 +301,6 @@ function diag(){
     out.hidden = false;
     if (G && !R) {
       G.fromTo(out, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: .9, ease: 'expo.out' });
-      G.fromTo($('.figaro', out), { scale: .5, rotation: -20 }, { scale: 1, rotation: 0, duration: 1.2, ease: 'elastic.out(1,.55)' });
       ST.refresh();
     }
     scrollToEl(out);
@@ -349,7 +355,7 @@ function booking(){
     const mail = $('.d-mail a', done);
     mail.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Discovery call: ' + (data.company || data.name))}&body=${encodeURIComponent(lines.join('\n'))}`;
     $('.d-copy', done).onclick = async () => { try { await navigator.clipboard.writeText(lines.join('\n')); $('.d-copy', done).textContent = 'Copied'; } catch(err){ $('.d-copy', done).textContent = 'Copy blocked here'; } };
-    if (G && !R) { G.fromTo(done, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }); G.fromTo($('.figaro', done), { scale: .4, rotation: -30 }, { scale: 1, rotation: 0, duration: 1.4, ease: 'elastic.out(1,.5)' }); }
+    if (G && !R) { G.fromTo(done, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 1, ease: 'expo.out' }); G.fromTo($('.burst', done), { scale: .3, rotation: -90 }, { scale: 1, rotation: 0, duration: 1.4, ease: 'elastic.out(1,.5)' }); }
   });
   show(0);
 }
@@ -387,10 +393,18 @@ function toggles(){
   const y = $('.yr'); if (y) y.textContent = new Date().getFullYear();
 }
 
+/* ---------- Videos: play only when on screen ---------- */
+function videos(){
+  const vs = $$('video[data-auto]'); if (!vs.length) return;
+  if (R) { vs.forEach(v => v.removeAttribute('autoplay')); return; }
+  const io = new IntersectionObserver(es => es.forEach(e => { const v = e.target; if (e.isIntersecting) { const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); }), { threshold: .15 });
+  vs.forEach(v => { v.muted = true; io.observe(v); });
+}
+
 /* ---------- Boot ---------- */
 if (!G || !ST || R) html.classList.remove('js');
 const SPLITS = (G && ST && !R) ? $$('[data-split]').map(el => { const ws = splitWords(el); G.set(ws, { y: 0, yPercent: 105 }); return [el, ws]; }) : [];
-diag(); booking(); toggles();
+diag(); booking(); toggles(); videos();
 intro(() => { reveals(); heroBloom(); bloomStory(); stackCards(); hScroll(); cursor(); if (ST) { ST.refresh(); } });
 window.addEventListener('load', () => ST && ST.refresh());
 }
