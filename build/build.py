@@ -580,14 +580,23 @@ page('about.html', 'about.html', 'About · The Fig Crew',
      'About page for The Fig Crew: founding story, mission and vision, why the company exists with a stock video, values and a we-are-we-aren’t list. Warm orange brand on paper and ink.', about)
 
 # ============================================================ TEAM
-TEAM = [('Mohit Handa', 'Co-founder', 'MH'), ('Gaurav Bhatt', 'Co-founder', 'GB'), ('Gunit Singh', 'Co-founder', 'GS')]
+TEAM = [
+    dict(n='Mohit Handa', r='Co-founder', i='MH', photo='assets/mohit-handa.jpg',
+         bio='13+ years turning marketing from a cost centre into page-one rankings and 2x–5x growth, Mohit creates content on growth, strategy, marketing and AI-led automation, chases the best meal in every city he visits, and is always planning the next trip.',
+         ln='https://www.linkedin.com/in/mohit-handa/'),
+    dict(n='Gaurav Bhatt', r='Co-founder', i='GB', photo=None, bio=None, ln='https://www.linkedin.com/company/thefigcrew/'),
+    dict(n='Gunit Singh', r='Co-founder', i='GS', photo=None, bio=None, ln='https://www.linkedin.com/company/thefigcrew/'),
+]
 def team_cards():
-    return ''.join(f'''<article class="member" data-reveal data-tilt><div class="ph">{bloom('', 'x', ['rgba(255,255,255,.22)'] * 4 if k % 3 != 2 else None)}<span class="ini">{i}</span><span class="soon">Photo coming</span></div>
-<div class="in"><h3>{n}</h3><span class="rl">{r}</span><p>Short bio: what they’ve built, where they’ve worked, and the problem they love solving.</p><a class="link ln" href="https://www.linkedin.com/company/thefigcrew/">{ic('linkedin')}LinkedIn</a></div></article>''' for k, (n, r, i) in enumerate(TEAM))
+    def ph(k, d):
+        if d['photo']:
+            return f'<div class="ph"><img src="{d["photo"]}" alt="{d["n"]}, co-founder of The Fig Crew" loading="lazy"></div>'
+        return f'<div class="ph">{bloom("", "x", ["rgba(255,255,255,.22)"] * 4 if k % 3 != 2 else None)}<span class="ini">{d["i"]}</span><span class="soon">Photo coming</span></div>'
+    return ''.join(f'''<article class="member" data-reveal data-tilt>{ph(k, d)}
+<div class="in"><h3>{d["n"]}</h3><span class="rl">{d["r"]}</span><p>{d["bio"] or "Short bio: what they’ve built, where they’ve worked, and the problem they love solving."}</p><a class="link ln" href="{d["ln"]}">{ic('linkedin')}LinkedIn</a></div></article>''' for k, d in enumerate(TEAM))
 team = phero('The crew', 'Three founders in the room. <span class="pill">Every time.</span>',
              'No pitch team that disappears after the contract. The people you meet are the people who do the work.', BOOK()) + f'''
-<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="team">{team_cards()}</div>
-<p class="sample">Photos, roles and bios to be added.</p></div></section>
+<section class="sec tight" style="padding-top:0"><div class="wrap"><div class="team">{team_cards()}</div></div></section>
 <section class="sec dark deco" data-nav="dark">{ring('right:-12vw;bottom:-12vw;width:28vw', 20, 'cw', 'rgba(255,255,255,.07)')}<div class="wrap">
 <div class="head"><div><span class="over" data-reveal>How the crew works</span><h2 class="h2" data-split>We, not I.</h2></div><p class="lead" data-reveal>We’re a crew. We sit beside you, not above you.</p></div>
 <div class="grid g3">
