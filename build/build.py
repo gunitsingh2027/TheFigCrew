@@ -65,7 +65,9 @@ SOCIAL = [('linkedin', 'https://www.linkedin.com/company/thefigcrew/', 'LinkedIn
           ('instagram', 'https://www.instagram.com/thefig.crew/', 'Instagram'),
           ('facebook', 'https://www.facebook.com/profile.php?id=61586783489893', 'Facebook')]
 
-def img(pid, w=1400):  # Unsplash (free licence), hotlinked
+def img(pid, w=1400):  # Unsplash (free licence), hotlinked — or a local asset path (e.g. 'assets/foo.jpg'), served as-is
+    if pid.startswith('assets/'):
+        return pid
     return f'https://images.unsplash.com/photo-{pid}?auto=format&fit=crop&w={w}&q=72'
 def vid(mid, q=720):   # Mixkit (free licence), hotlinked
     return f'https://assets.mixkit.co/videos/{mid}/{mid}-{q}.mp4'
@@ -273,7 +275,7 @@ def compare():
 <div class="cmp" data-reveal><table><thead><tr><th></th><th class="us"><span class="lg">{bloom()}The Fig Crew</span></th><th>Typical agency</th><th>Freelancers</th><th>New in-house hire</th></tr></thead><tbody>{body}</tbody></table></div>
 </div></section>'''
 
-FOR = ['Founders and leadership teams at roughly ₹50 lakh to ₹5 crore in monthly revenue', 'You’ve found early traction and want the next stage, not a restart', 'You want one accountable crew instead of five disconnected vendors', 'You judge marketing by what it adds to revenue', 'You’ll open up the numbers and the people, so we can find the real problem']
+FOR = ['Founders and leadership teams at roughly ₹50 lakh to ₹5 crore in revenue','You’ve found early traction and want the next stage, not a restart', 'You want one accountable crew instead of five disconnected vendors', 'You judge marketing by what it adds to revenue', 'You’ll open up the numbers and the people, so we can find the real problem']
 NOTFOR = ['You want the cheapest possible execution', 'You need small, one-off tasks with no one accountable for results', 'You expect marketing to pay off overnight', 'You believe complex work fits any budget or timeline', 'You want outsized returns without a realistic investment']
 def fit():
     a = ''.join(f'<li>{ic("check")}{x}</li>' for x in FOR)
@@ -331,7 +333,7 @@ page('index.html', 'index.html', 'The Fig Crew · Growth advisors for founders',
 PILLARS = [
     ('Strategy', 'Find the real reason growth stalled.', 'Diagnosis before advice. We spend two weeks inside your numbers, team and customers, then name the one constraint holding the rest back, and build the plan around it.', ['Growth diagnostic', 'Positioning & offer', 'Pricing & packaging', 'Go-to-market strategy', '90-day roadmap', 'Fortnightly growth reviews']),
     ('Marketing', 'Channels that pay their way.', 'Marketing should be a revenue engine, not a support function. Every channel we run is tied to pipeline and revenue, so you can see what’s working and stop paying for what isn’t.', ['Performance marketing', 'Google Ads (PPC)', 'SEO · AEO · GEO', 'Local SEO & Google Business Profile', 'Influencer & UGC', 'Attribution & reporting']),
-    ('Content', 'Content with a job to do.', 'Words, reels and video built around what your buyers need to hear before they say yes. One message, produced once and shaped for every place your buyers are.', ['Content strategy', 'Copywriting & long-form', 'Social content & carousels', 'Reels & short-form video', 'UGC & creator content', 'Video production']),
+    ('Content', 'Content with a job to do.', 'Words, reels and videos built around what your buyers need to hear before they say yes. One message, produced once and shaped for every place your buyers are.', ['Content strategy', 'Copywriting & long-form', 'Social content & carousels', 'Reels & short-form video', 'UGC & creator content', 'Video production']),
     ('Technology', 'Websites, stores and apps that sell.', 'Your site is your hardest-working salesperson, or your most expensive brochure. We design and build digital products around one job: turning interest into customers.', ['Web design', 'Web development', 'Landing pages & CRO', 'E-commerce', 'Mobile apps', 'Maintenance, hosting & security']),
     ('Automation', 'Take the manual work out of growth.', 'When growth runs on spreadsheets and memory, it stops scaling. We connect your tools and automate the busy middle, so your team spends its time on work that grows.', ['CRM setup & pipelines', 'Lead routing & follow-ups', 'WhatsApp & email automation', 'AI workflows & agents', 'Live dashboards', 'Integrations & APIs']),
 ]
@@ -388,8 +390,8 @@ SP = {
         ('Can you work alongside our existing team and agencies?', 'Yes. Often the fastest win is getting the people you already have working on one plan, against one set of numbers.'),
         ('What happens after the diagnostic?', 'You get a 90-day roadmap with owners. You can run it yourselves, or we run it with you across marketing, content, technology and automation.'),
         ('What does the diagnostic cost?', 'It depends on the size and complexity of the business. We scope it with you after the discovery call, so you know the full cost before we start.'),
-        ('Do you work with early-stage startups?', 'We’re best suited to businesses with real traction, roughly ₹50 lakh to ₹5 crore in monthly revenue. Before that, there’s usually too little data to diagnose.')]),
- 'marketing.html': dict(media=('1551288049-bebda4e38f71', 'Performance analytics on a laptop screen', 'Measured in revenue'),
+        ('Do you work with early-stage startups?', 'There’s no fixed revenue cutoff. What matters is real traction: paying customers and enough history in the numbers for us to find the constraint.')]),
+ 'marketing.html': dict(media=('1460925895917-afdab827c52f', 'Marketing analytics dashboard on a laptop screen', 'Measured in revenue'),
    over='Marketing', title='Marketing that <span class="pill">earns</span> its keep.',
    lead='Every channel we run is tied to pipeline and revenue. You’ll see what’s working, and stop paying for what isn’t.',
    signs=['Our ad spend keeps rising. Revenue doesn’t.', 'Every agency report says we’re winning.', 'We show up on Google, but not in AI answers.'],
@@ -408,7 +410,7 @@ SP = {
         ('How do you report?', 'One live dashboard and a monthly review: spend, leads, customers and revenue by channel, plus what we’re changing next.')]),
  'content.html': dict(media=('1757845524683-611470b2d7ce', 'A filmmaker’s desk with cameras, lenses and editing monitors', 'Made to sell'),
    over='Content production', title='Content that does the <span class="pill">selling.</span>',
-   lead='Words, reels and video built around what your buyers need to hear before they say yes. Made to move the numbers, not just fill a calendar.',
+   lead='Words, reels and videos built around what your buyers need to hear before they say yes. Made to move the numbers, not just fill a calendar.',
    signs=['We post every day. Nothing comes of it.', 'Our content looks nice, but sales never uses it.', 'We can’t keep up with what social needs.'],
    what_h='From one idea to every format.', what_sub='One message, produced once and shaped for every place your buyers are: the page, the feed, the inbox and the screen.',
    caps=[('calendar-range', 'Content strategy & calendar', 'What to say, to whom, where and when, tied to your sales cycle and campaigns.'), ('pen-line', 'Copywriting & long-form', 'Website copy, blogs, newsletters and sales material written in your buyer’s words.'), ('layout-grid', 'Social content & carousels', 'Posts and carousels designed to stop the scroll and start conversations.'), ('clapperboard', 'Reels & short-form video', 'Scripted, shot and edited for Instagram, YouTube Shorts and LinkedIn.'), ('users', 'UGC & creator content', 'Real customer and creator videos, briefed for ads and organic use.'), ('video', 'Video production', 'Brand films, product demos, founder videos and ad creatives, from script to final cut.')],
@@ -430,7 +432,7 @@ SP = {
    what_h='Built to convert. Built to last.', what_sub='We design, build and look after the digital front door of your business, with every page built around one next step.',
    caps=[('layout-template', 'Web design', 'Clear, fast, on-brand pages built around one next step.'), ('code-xml', 'Web development', 'Custom builds and CMS setups your team can actually update.'), ('panels-top-left', 'Landing pages & CRO', 'Pages tested and tuned to turn clicks into leads.'), ('shopping-bag', 'E-commerce', 'Stores built to convert, with payments, inventory and integrations.'), ('smartphone', 'Mobile apps', 'Apps that solve a real customer job, not a feature list.'), ('shield-check', 'Maintenance, hosting & security', 'Domains, hosting, updates and security, looked after.')],
    get_h='A site that works as hard as your best salesperson.', get_sub='Not a handover and goodbye. You get a site you can change, numbers you can read and a plan for what to fix next.',
-   gets=[('A conversion plan', 'Where visitors drop off, and the fixes in order.'), ('Design that sells', 'On-brand, fast and built around one action.'), ('A build you own', 'Clean code and a CMS your team can run.'), ('Ongoing care', 'Updates, hosting and security handled.')],
+   gets=[('A conversion plan', 'Where visitors drop-off, and the fixes in order.'), ('Design that sells', 'On-brand, fast and built around one action.'), ('A build you own', 'Clean code and a CMS your team can run.'), ('Ongoing care', 'Updates, hosting and security handled.')],
    conn_h='A great site still needs traffic, content and follow-up.', conn_sub='The website is where every other discipline meets the buyer, so we build it with all of them in mind.',
    faq=[('Do you only build new sites?', 'No. Often the fastest win is fixing the journey on the site you already have.'),
         ('Which platforms do you use?', 'Whatever fits the job and your team: custom builds, WordPress, Shopify, Webflow and more.'),
@@ -440,7 +442,7 @@ SP = {
         ('Is SEO part of the build?', 'Yes: fast pages, clean structure, proper metadata and content built for how people search, including AI answers.'),
         ('Can you look after hosting and maintenance?', 'Yes: domains, hosting, updates, backups and security.'),
         ('Who owns the code and accounts?', 'You do. Domains, hosting, code and analytics are set up in your name.')]),
- 'automation.html': dict(media=('1666875753105-c63a6f3bdc86', 'A live analytics dashboard interface', 'Runs on its own'),
+ 'automation.html': dict(media=('assets/automation-hero.jpg', 'Automated workflows and dashboards running across laptops on a desk', 'Runs on its own'),
    over='Automation & AI workflows', title='Take the <span class="pill">manual</span> work out of growth.',
    lead='When growth runs on spreadsheets and memory, it stops scaling. We automate the busy middle so your team can do the work that grows.',
    signs=['Leads sit in a spreadsheet until someone remembers them.', 'Every Monday, someone rebuilds the same report.', 'Everything still runs through the founder.'],
@@ -468,10 +470,14 @@ def connect_links(fn):
 
 for fn, s in SP.items():
     i = [x[0] for x in SERVICES].index(fn); svc = SERVICES[i]; name = svc[1]; p = svc[4]
-    signs = ''.join(f'<div class="sign" data-reveal><div class="tile">{ic("message-circle-warning")}</div><p class="q">{x}</p></div>' for x in s['signs'])
+    signs = ''.join(f'<div class="sign" data-reveal><div class="tile">{ic("triangle-alert")}</div><p class="q">{x}</p></div>' for x in s['signs'])
     caps = ''.join(f'<div class="cap" data-reveal><div class="tile">{ic(a)}</div><h3 class="h4">{b}</h3><p>{c}</p></div>' for a, b, c in s['caps'])
     gets = ''.join(f'<div class="get" data-reveal><h4>{a}</h4><p>{b}</p></div>' for a, b in s['gets'])
-    faq = ''.join(f'<details><summary>{q}<span class="pm"></span></summary><div class="ans"><p>{a}</p></div></details>' for q, a in s['faq'])
+    def faq_cols(items):
+        items = [f'<details><summary>{q}<span class="pm"></span></summary><div class="ans"><p>{a}</p></div></details>' for q, a in items]
+        half = (len(items) + 1) // 2
+        return f'<div class="acc-col">{"".join(items[:half])}</div><div class="acc-col">{"".join(items[half:])}</div>'
+    faq = faq_cols(s['faq'])
     pid, alt, tag = s['media']
     if 'teams' in s:
         tcards = ''.join(f'<div class="card" data-reveal><div class="tile">{ic(icn)}</div><h3 class="h4" style="margin:24px 0 12px">{tn}</h3><ul style="margin:0;padding-left:1.1em;color:var(--g600);display:grid;gap:8px">{"".join(f"<li>{x}</li>" for x in L)}</ul></div>' for tn, icn, L in s['teams'])
@@ -534,13 +540,10 @@ appr = phero('Our approach', 'From stuck to <span class="pill">unstoppable.</spa
 <div class="head"><div><span class="over" data-reveal>What working with us looks like</span><h2 class="h2" data-split>The rhythm of an engagement.</h2></div>
 <p class="lead" data-reveal>No mystery retainers. This is the cadence you can expect from the first week, and what you’ll have in hand at each point.</p></div>
 <div class="grid g3 cad">{"".join(f'<div class="card" data-reveal><span class="when">{a}</span><h3>{b}</h3><p>{c}</p></div>' for a, b, c in CADENCE)}</div></div></section>
-<section class="sec white"><div class="wrap">
-<div class="head"><div><span class="over" data-reveal>What we stand for</span><h2 class="h2" data-split>Three values. No exceptions.</h2></div></div>
-<div class="vals">{vals()}</div></div></section>
 {cta_band('Ready to find your <span class="pill">one move?</span>', 'The first step is a conversation. We listen before we say a word.')}'''
 page('approach.html', 'approach.html', 'Our approach · The Fig Crew',
      'Listen, Find, Fix, Fly: how The Fig Crew takes founders from stuck to unstoppable, with an exit test at every stage.',
-     'Approach page for The Fig Crew growth advisory: a video hero, a four-step timeline (Listen, Find, Fix, Fly), four stages with exit tests, the weekly-to-monthly rhythm of an engagement and company values. Warm orange on paper and ink.', appr)
+     'Approach page for The Fig Crew growth advisory: a video hero, a four-step timeline (Listen, Find, Fix, Fly), four stages with exit tests and the weekly-to-monthly rhythm of an engagement. Warm orange on paper and ink.', appr)
 
 # ============================================================ ABOUT
 PAIRS = [('Direct, but kind', 'Blunt or harsh'), ('Confident, not cocky', 'Arrogant'), ('Smart, not academic', 'Full of jargon'), ('Warm, not fluffy', 'Salesy'), ('Ambitious, not reckless', 'Hype-driven'), ('Honest, even when it’s hard', 'Telling you what you want to hear')]
@@ -552,7 +555,7 @@ about = phero('About us', 'Built for the moment <span class="pill">before</span>
 <section class="sec tight" style="padding-top:0"><div class="wrap">
 <span class="over" data-reveal>Our story</span><h2 class="h2" data-split style="margin:20px 0 56px;max-width:18ch">A crew of friends who got tired of disconnected growth.</h2>
 <div class="story-cols" data-reveal>
-<div><p>We met through our corporate careers around 2020: strategy, marketing, technology and operations people who kept seeing the same thing.</p><p>Businesses with real products and real customers, stuck. Not for lack of effort, but because their strategy, marketing, tech and operations were pulling in different directions, each run by a different vendor or team.</p></div>
+<div><p>We met through our corporate careers around 2020: Strategy, Marketing, Technology and Operations people who kept seeing the same thing.</p><p>Businesses with real products and real customers, stuck. Not for lack of effort, but because their strategy, marketing, tech and operations were pulling in different directions, each run by a different vendor or team.</p></div>
 <div><p>Traditional roles let us fix one piece at a time. We wanted to solve the whole problem, end to end, and be measured on the outcome.</p><p>So we built The Fig Crew: a founder-led team that diagnoses before it advises, connects strategy to execution, and stays until it works.</p></div>
 </div></div></section>
 <section class="sec white"><div class="wrap mv">
@@ -569,7 +572,7 @@ about = phero('About us', 'Built for the moment <span class="pill">before</span>
 <div class="head"><div><span class="over" data-reveal>What we stand for</span><h2 class="h2" data-split>Truth first. Momentum over perfection. Side by side.</h2></div></div>
 <div class="vals">{vals()}</div></div></section>
 <section class="sec white"><div class="wrap">
-<div class="head"><div><span class="over" data-reveal>How we show up</span><h2 class="h2" data-split>We are. We aren’t.</h2></div><p class="lead" data-reveal>Every strength has a shadow. These keep us on the right side of the line.</p></div>
+<div class="head"><div><span class="over" data-reveal>How we show up</span><h2 class="h2" data-split>Who we are. Who we’re not.</h2></div><p class="lead" data-reveal>Every strength has a shadow. These keep us on the right side of the line.</p></div>
 <div class="pairs" data-reveal>{''.join(f'<div class="pair"><span>{a}</span><span>{b}</span></div>' for a, b in PAIRS)}</div></div></section>
 {cta_band()}'''
 page('about.html', 'about.html', 'About · The Fig Crew',
@@ -672,10 +675,10 @@ contact = f'''<section class="deco">{ring('right:-14vw;bottom:-6vw;width:30vw', 
 <section class="sec dark" data-nav="dark"><div class="wrap" style="max-width:1100px">
 <span class="over" data-reveal>Before you book</span><h2 class="h2" data-split style="margin:20px 0 48px">Fair questions.</h2>
 <div class="acc" data-reveal>
-<details><summary>What happens on the discovery call?<span class="pm"></span></summary><div class="ans"><p>We ask about your numbers, your team and your customers, and share an honest first read on where growth might be stuck. No slides, no hard sell.</p></div></details>
-<details><summary>Who will I speak to?<span class="pm"></span></summary><div class="ans"><p>One of our founders. The people you meet are the people who do the work.</p></div></details>
-<details><summary>Do you work outside India?<span class="pm"></span></summary><div class="ans"><p>Yes. We work with founders in India, the UAE, Australia, Canada, the US and Europe.</p></div></details>
-<details><summary>What does an engagement cost?<span class="pm"></span></summary><div class="ans"><p>It depends on the constraint and the mix of work it takes to fix it. We’ll scope it with you after the diagnostic, so you only pay for what moves the numbers.</p></div></details>
+<div class="acc-col"><details><summary>What happens on the discovery call?<span class="pm"></span></summary><div class="ans"><p>We ask about your numbers, your team and your customers, and share an honest first read on where growth might be stuck. No slides, no hard sell.</p></div></details>
+<details><summary>Who will I speak to?<span class="pm"></span></summary><div class="ans"><p>One of our founders. The people you meet are the people who do the work.</p></div></details></div>
+<div class="acc-col"><details><summary>Do you work with businesses globally?<span class="pm"></span></summary><div class="ans"><p>Yes. We work with founders across India, the UAE, Australia, Canada, the US and Europe.</p></div></details>
+<details><summary>What does an engagement cost?<span class="pm"></span></summary><div class="ans"><p>It depends on the constraint and the mix of work it takes to fix it. We’ll scope it with you after the diagnostic, so you only pay for what moves the numbers.</p></div></details></div>
 </div></div></section>'''
 page('contact.html', 'contact.html', 'Book a discovery call · The Fig Crew',
      'Book a discovery call with The Fig Crew. Tell us where growth is stuck and we’ll come ready to ask the real question.',

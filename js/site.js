@@ -94,7 +94,7 @@ function isInternal(a){
   if (!a || a.target === '_blank' || a.hasAttribute('download')) return false;
   const href = a.getAttribute('href') || '';
   if (!href || href.startsWith('#') || /^(mailto|tel|https?:|\/\/)/i.test(href)) return false;
-  return /\.html(#.*)?$/.test(href) || href === './';
+  return true;
 }
 document.addEventListener('click', e => {
   const a = e.target.closest('a');
@@ -170,9 +170,10 @@ function heroBloom(){
   const b = $('#heroBloom'); if (!b || !G || R) return;
   const pts = $$('.pt', b);
   const dirs = [[0,-1],[1,0],[0,1],[-1,0]];
-  G.from(b, { scale: .55, rotation: -120, opacity: 0, duration: 1.8, ease: 'expo.out' });
+  G.from(b, { scale: .55, rotation: -120, opacity: 0, duration: 1.8, ease: 'expo.out', onComplete: () => {
+    G.fromTo(b, { rotation: 0, scale: 1 }, { rotation: 135, scale: 1.25, ease: 'none', scrollTrigger: { trigger: b.closest('section'), start: 'top top', end: 'bottom top', scrub: true } });
+  } });
   pts.forEach((p, i) => G.to(p, { x: dirs[i][0] * 4, y: dirs[i][1] * 4, duration: 2.4 + i * .3, ease: 'sine.inOut', yoyo: true, repeat: -1, delay: i * .2 }));
-  G.to(b, { rotation: 135, scale: 1.25, ease: 'none', scrollTrigger: { trigger: b.closest('section'), start: 'top top', end: 'bottom top', scrub: true } });
   if (FINE) {
     const rx = G.quickTo(b.parentElement, 'x', { duration: 1.2, ease: 'power3' }), ry = G.quickTo(b.parentElement, 'y', { duration: 1.2, ease: 'power3' });
     window.addEventListener('mousemove', e => { rx((e.clientX / innerWidth - .5) * 40); ry((e.clientY / innerHeight - .5) * 40); });
@@ -360,6 +361,44 @@ function booking(){
   show(0);
 }
 
+/* ---------- Newsletter modal ---------- */
+function newsletter(){
+  const m = $('#nl-modal'); if (!m) return;
+  const box = $('.nl-box', m), form = $('#nl-form', m), input = $('#nl-email', m), err = $('.field .err', form), fallback = $('#nl-mailto', m);
+  let lastFocus = null;
+  const open = () => {
+    lastFocus = document.activeElement;
+    box.classList.remove('sent', 'fallback');
+    form.hidden = false; form.reset(); if (err) err.textContent = '';
+    m.hidden = false;
+    if (FINE) input.focus({ preventScroll: true });
+  };
+  const close = () => {
+    m.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
+  $$('[data-open="nl-modal"]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+  $$('[data-close]', m).forEach(b => b.addEventListener('click', close));
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = input.value.trim();
+    const bad = !/^\S+@\S+\.\S+$/.test(email);
+    if (err) err.textContent = bad ? 'Add a valid email address.' : '';
+    if (bad) { input.focus(); return; }
+    let sent = false;
+    if (FORM_ENDPOINT) { try { const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ email, source: 'founder-notes' }) }); sent = r.ok; } catch (err2) {} }
+    if (sent) {
+      box.classList.add('sent');
+      if (G && !R) G.fromTo('.nl-done', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: 'expo.out' });
+    } else {
+      box.classList.add('fallback');
+      fallback.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Subscribe to Founder Notes')}&body=${encodeURIComponent('Please add this email to the Founder Notes list: ' + email)}`;
+    }
+  });
+}
+
 /* ---------- Toggles, filters, accordions ---------- */
 function toggles(){
   $$('[data-seg]').forEach(seg => {
@@ -404,7 +443,7 @@ function videos(){
 /* ---------- Boot ---------- */
 if (!G || !ST || R) html.classList.remove('js');
 const SPLITS = (G && ST && !R) ? $$('[data-split]').map(el => { const ws = splitWords(el); G.set(ws, { y: 0, yPercent: 105 }); return [el, ws]; }) : [];
-diag(); booking(); toggles(); videos();
+diag(); booking(); newsletter(); toggles(); videos();
 intro(() => { reveals(); heroBloom(); bloomStory(); stackCards(); hScroll(); cursor(); if (ST) { ST.refresh(); } });
 window.addEventListener('load', () => ST && ST.refresh());
 }
