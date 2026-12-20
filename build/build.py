@@ -586,7 +586,7 @@ TEAM = [
          ln='https://www.linkedin.com/in/mohit-handa/'),
     dict(n='Gaurav Bhatt', r='Co-founder', i='GB', photo='assets/gaurav-bhatt.jpg',
          bio='Eleven years turning founder-dependent businesses into systems that run without them: a restaurant and QSR in Dehradun, a subscription meal business that reached 1,000 customers in six months, and a D2C literature platform he took to ₹25 lakh in four months. Gaurav builds The Fig Crew’s operating side: process, pipelines, dashboards. He is a restaurateur first, drives whenever he gets the chance, and takes any excuse to head for the hills.',
-         ln='https://www.linkedin.com/company/thefigcrew/'),
+         ln='https://www.linkedin.com/in/gaurav-bhatt-business-growth-partner/'),
     dict(n='Gunit Singh', r='Co-founder', i='GS', photo=None, bio=None, ln='https://www.linkedin.com/company/thefigcrew/'),
 ]
 def team_cards():
