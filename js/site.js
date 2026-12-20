@@ -347,7 +347,7 @@ function booking(){
     if (!valid(steps[i])) return;
     const data = Object.fromEntries(new FormData(f).entries());
     data.stuck = sel.map(id => SYMPTOMS.find(s => s[0] === id)[1]).join('; ');
-    const lines = [`Name: ${data.name}`, `Company: ${data.company}`, `Website: ${data.site || '-'}`, `Role: ${data.role || '-'}`, `Monthly revenue: ${data.rev || '-'}`, `Where growth is stuck: ${data.stuck || '-'}`, `Notes: ${data.note || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone || '-'}`, `Best time: ${data.time || '-'}`];
+    const lines = [`Name: ${data.name}`, `Company: ${data.company}`, `Website: ${data.site || '-'}`, `Role: ${data.role || '-'}`, `Monthly revenue: ${data.rev || '-'}`, `Where growth is stuck: ${data.stuck || '-'}`, `Notes: ${data.note || '-'}`, `Email: ${data.email}`, `Phone: ${data.phone || '-'}`, `Best time: ${data.time || '-'}`, `Marketing emails OK: ${data.consent_marketing ? 'Yes' : 'No'}`];
     let sent = false;
     if (FORM_ENDPOINT) { try { const r = await fetch(FORM_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) }); sent = r.ok; } catch(err){} }
     const done = $('.done'); f.hidden = true; done.hidden = false;
@@ -399,6 +399,50 @@ function newsletter(){
   });
 }
 
+/* ---------- Careers modal ---------- */
+function careers(){
+  const m = $('#careers-modal'); if (!m) return;
+  const box = $('.nl-box', m), form = $('#careers-form', m), fallback = $('#careers-mailto', m);
+  let lastFocus = null;
+  const open = () => {
+    lastFocus = document.activeElement;
+    box.classList.remove('sent', 'fallback');
+    form.hidden = false; form.reset();
+    $$('.err', form).forEach(e => e.textContent = '');
+    m.hidden = false;
+    if (FINE) $('#c-name', form).focus({ preventScroll: true });
+  };
+  const close = () => {
+    m.hidden = true;
+    if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
+  };
+  $$('[data-open="careers-modal"]').forEach(b => b.addEventListener('click', e => { e.preventDefault(); open(); }));
+  $$('[data-close]', m).forEach(b => b.addEventListener('click', close));
+  m.addEventListener('click', e => { if (e.target === m) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !m.hidden) close(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.reportValidity()) return;
+    const emailInp = $('#c-email', form);
+    const bad = !/^\S+@\S+\.\S+$/.test(emailInp.value.trim());
+    const emailErr = emailInp.closest('.field').querySelector('.err');
+    if (emailErr) emailErr.textContent = bad ? 'Add an email we can reply to.' : '';
+    if (bad) { emailInp.focus(); return; }
+    const name = $('#c-name', form).value.trim(), role = $('#c-role', form).value, location = $('#c-location', form).value.trim();
+    const data = new FormData(form);
+    let sent = false;
+    if (FORM_ENDPOINT) { try { const r = await fetch(FORM_ENDPOINT, { method: 'POST', body: data }); sent = r.ok; } catch (err) {} }
+    if (sent) {
+      box.classList.add('sent');
+      if (G && !R) G.fromTo('.nl-done', { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: .7, ease: 'expo.out' });
+    } else {
+      box.classList.add('fallback');
+      const body = `Name: ${name}\nRole interested in: ${role || '-'}\nLocation: ${location || '-'}\n\nPlease attach your CV to this email before sending \u2014 it couldn\u2019t be picked up automatically.`;
+      fallback.href = `mailto:${EMAIL}?subject=${encodeURIComponent('Joining The Fig Crew: ' + name)}&body=${encodeURIComponent(body)}`;
+    }
+  });
+}
+
 /* ---------- Toggles, filters, accordions ---------- */
 function toggles(){
   $$('[data-seg]').forEach(seg => {
@@ -443,7 +487,7 @@ function videos(){
 /* ---------- Boot ---------- */
 if (!G || !ST || R) html.classList.remove('js');
 const SPLITS = (G && ST && !R) ? $$('[data-split]').map(el => { const ws = splitWords(el); G.set(ws, { y: 0, yPercent: 105 }); return [el, ws]; }) : [];
-diag(); booking(); newsletter(); toggles(); videos();
+diag(); booking(); newsletter(); careers(); toggles(); videos();
 intro(() => { reveals(); heroBloom(); bloomStory(); stackCards(); hScroll(); cursor(); if (ST) { ST.refresh(); } });
 window.addEventListener('load', () => ST && ST.refresh());
 }

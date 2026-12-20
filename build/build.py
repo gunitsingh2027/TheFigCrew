@@ -584,7 +584,9 @@ TEAM = [
     dict(n='Mohit Handa', r='Co-founder', i='MH', photo='assets/mohit-handa.jpg',
          bio='13+ years turning marketing from a cost centre into page-one rankings and 2x–5x growth, Mohit creates content on growth, strategy, marketing and AI-led automation, chases the best meal in every city he visits, and is always planning the next trip.',
          ln='https://www.linkedin.com/in/mohit-handa/'),
-    dict(n='Gaurav Bhatt', r='Co-founder', i='GB', photo=None, bio=None, ln='https://www.linkedin.com/company/thefigcrew/'),
+    dict(n='Gaurav Bhatt', r='Co-founder', i='GB', photo='assets/gaurav-bhatt.jpg',
+         bio='Eleven years turning founder-dependent businesses into systems that run without them: a restaurant and QSR in Dehradun, a subscription meal business that reached 1,000 customers in six months, and a D2C literature platform he took to ₹25 lakh in four months. Gaurav builds The Fig Crew’s operating side: process, pipelines, dashboards. He is a restaurateur first, drives whenever he gets the chance, and takes any excuse to head for the hills.',
+         ln='https://www.linkedin.com/company/thefigcrew/'),
     dict(n='Gunit Singh', r='Co-founder', i='GS', photo=None, bio=None, ln='https://www.linkedin.com/company/thefigcrew/'),
 ]
 def team_cards():
@@ -672,6 +674,7 @@ contact = f'''<section class="deco">{ring('right:-14vw;bottom:-6vw;width:30vw', 
 <div class="fgrid"><div class="field"><label for="email">Work email</label><input id="email" name="email" type="email" autocomplete="email" required><span class="err"></span></div>
 <div class="field"><label for="phone">Phone or WhatsApp <span class="muted">(optional)</span></label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
 <div class="field full"><label for="time">Best time for a call</label><select id="time" name="time">{opt(TIME)}</select></div></div>
+<div class="consents"><label class="consent"><input type="checkbox" name="consent_marketing" value="yes"><span>I’d like to receive occasional emails from The Fig Crew — growth tips, Founder Notes, and updates. You can unsubscribe any time. See our <a href="policies.html#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</span></label></div>
 <div class="facts"><button type="button" class="back" data-back>{ic('arrow-left')}Back</button><button type="submit" class="btn" data-magnetic><span>Book my discovery call</span><span class="ar">{ic('calendar-check')}</span></button></div></div>
 </form>
 <div class="done" hidden><div class="burst">{SPARK}</div>
