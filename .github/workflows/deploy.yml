@@ -1,8 +1,8 @@
 name: Deploy to GitHub Pages
 
+# Optional: only works once Settings → Pages → Source is set to "GitHub Actions".
+# Until then the site is published with `npm run deploy` (builds and pushes to main).
 on:
-  push:
-    branches: [main]
   workflow_dispatch:
 
 permissions:

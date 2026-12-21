@@ -25,6 +25,16 @@ npm start        # serve out/ locally
 
 Set `FORM_ENDPOINT` (in `lib/site.ts`, or `NEXT_PUBLIC_FORM_ENDPOINT` at build time) to a form service URL to receive submissions. Without it, forms fall back to a pre-filled email to hello@thefigcrew.com.
 
-## Hosting
+## Hosting and deploying
 
-`.github/workflows/deploy.yml` builds and publishes `out/` to GitHub Pages on every push to `main`. In the repo's **Settings → Pages**, set **Source** to **GitHub Actions**. The `out/` folder also works on Netlify, Vercel or any static host.
+Source code lives on the `dev` branch. GitHub Pages serves the built site from the `main` branch (root).
+
+To publish, from `dev` with everything committed:
+
+```bash
+npm run deploy
+```
+
+It builds `out/` and pushes it to `main`; GitHub Pages picks it up within a minute or two.
+
+Alternative: if a repo admin sets **Settings → Pages → Source** to **GitHub Actions**, run the "Deploy to GitHub Pages" workflow (`.github/workflows/deploy.yml`) instead. The `out/` folder also works on Netlify, Vercel or any static host.
