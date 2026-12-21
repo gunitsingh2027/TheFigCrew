@@ -2,4 +2,4 @@
 :HL["/fonts/figtree-600.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":{"n":"slug","t":"d","k":"note-growth-is-a-decision","s":["about","approach","automation","contact","content","marketing","notes","policies","services","strategy","team","technology"]},"h":131136,"c":"$Q2"}]]
-0:{"b":"IhON00EISaYep9rMAxDxl","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
+0:{"b":"RgQnP6AwrIcJTcM88WWvU","t":{"t":{"s":"","h":262160,"c":"$Q1"}}}
