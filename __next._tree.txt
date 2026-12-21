@@ -1,0 +1,4 @@
+:HL["/_next/static/chunks/3njd9gh81_59g.css","style"]
+:HL["/fonts/figtree-600.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+1:[["children",{"s":"__PAGE__","h":128}]]
+0:{"b":"IhON00EISaYep9rMAxDxl","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

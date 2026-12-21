@@ -1,0 +1,6 @@
+:HL["/_next/static/chunks/3njd9gh81_59g.css","style"]
+:HL["/fonts/figtree-600.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=72","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"technology","h":64,"c":"$Q2"}]]
+0:{"b":"IhON00EISaYep9rMAxDxl","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

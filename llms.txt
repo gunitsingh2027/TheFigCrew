@@ -1,0 +1,25 @@
+# The Fig Crew
+
+> Founder-led growth consulting firm (legal entity: The Five Misfits LLP). We find why a business's growth stalled, then fix strategy, marketing, technology and automation as one plan, side by side until it works. We work with founders in India, the UAE, Australia, Canada, New Zealand and the US. Contact: hello@thefigcrew.com
+
+## Services
+- [All services](https://thefigcrew.com/services/): growth consulting and marketing services for founders, five disciplines in one plan
+- [Growth strategy & diagnostic](https://thefigcrew.com/strategy/): find the one constraint holding revenue back; positioning, go-to-market and a 90-day roadmap
+- [Performance marketing](https://thefigcrew.com/marketing/): Google Ads, SEO, AEO and GEO, influencer/UGC and attribution tied to revenue
+- [Content marketing](https://thefigcrew.com/content/): content strategy, copy, social, reels and video that moves buyers to a decision
+- [Websites & apps](https://thefigcrew.com/technology/): conversion-focused web design, landing pages, e-commerce and mobile apps
+- [AI workflow automation](https://thefigcrew.com/automation/): CRM setup, lead routing, follow-up automation, AI workflows and revenue dashboards
+
+## Company
+- [Our approach](https://thefigcrew.com/approach/): Listen, Find, Fix, Fly — a growth process with an exit test at every stage
+- [About](https://thefigcrew.com/about/): founder-led growth advisors
+- [Team](https://thefigcrew.com/team/): Mohit Handa, Gaurav Bhatt and Gunit Singh
+- [Book a discovery call](https://thefigcrew.com/contact/)
+
+## Founder Notes
+- [Growth isn’t a channel. It’s a decision.](https://thefigcrew.com/note-growth-is-a-decision/)
+- [Your pricing isn’t the problem. Your positioning is.](https://thefigcrew.com/note-positioning-not-pricing/)
+- [Why ad spend went up and revenue didn’t](https://thefigcrew.com/note-ad-spend-up-revenue-flat/)
+- [The hidden cost of five agencies](https://thefigcrew.com/note-hidden-cost-of-five-agencies/)
+- [Your website looks great. Does it sell?](https://thefigcrew.com/note-website-that-sells/)
+- [Automate the boring middle](https://thefigcrew.com/note-automate-the-boring-middle/)
