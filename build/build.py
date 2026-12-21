@@ -303,6 +303,38 @@ def marquee():
     it = ''.join(f'<span class="it">{w}<span style="color:var(--flame)">{SPARK}</span></span>' for w in words)
     return f'<div class="sec tight" style="padding-block:44px;border-block:1px solid rgba(18,18,18,.08)" aria-hidden="true"><div class="marq"><div class="tr">{it}</div><div class="tr">{it}</div></div></div>'
 
+CLIENT_LOGOS = [
+    ('kenning.png', 'Kenning', False),
+    ('ohm.png', 'OHM One Heritage Media', False),
+    ('mealgiri.png', 'Mealgiri', False),
+    ('ink.png', 'Ink', False),
+    ('chili-dhaaga.png', 'Chili Dhaaga', False),
+    ('bulwark-health.png', 'Bulwark Health', False),
+    ('peppy-papaya.png', 'Peppy Papaya', False),
+    ('matter.png', 'Matter', False),
+    ('canvas-laugh-club.png', 'Canvas Laugh Club', False),
+    ('canvas-literature-club.png', 'Canvas Literature Club', False),
+    ('ns-tyres.png', 'NS Tyres', False),
+    ('hom.png', 'HOM', False),
+    ('kollide.png', 'Kollide', False),
+    ('drive-design-studio.png', 'Drive Design Studio', True),
+    ('allcare.png', 'Allcare', False),
+    ('samespace.png', 'Samespace', False),
+    ('ihg.png', 'IHG Hotels & Resorts', False),
+    ('radisson.png', 'Radisson Hotels', False),
+]
+def clients_strip():
+    def track(hidden):
+        out = []
+        for f, alt, dk in CLIENT_LOGOS:
+            cls = 'cl dk' if dk else 'cl'
+            a = '' if hidden else alt
+            out.append(f'<div class="{cls}"><img src="assets/clients/{f}" alt="{a}" loading="lazy"></div>')
+        return ''.join(out)
+    return f'''<section class="sec tight clients-strip" aria-label="Clients"><div class="wrap"><div class="ctop"><span class="over" data-reveal>Brands that trust the crew</span></div></div>
+<div class="cmarq"><div class="tr">{track(False)}</div><div class="tr" aria-hidden="true">{track(True)}</div></div>
+</section>'''
+
 home = f'''<section class="hero" id="top">
 <div class="hero-art"><div style="width:100%;height:100%;position:relative">{bloom('', 'pt', label='').replace('<svg class=""', '<svg id="heroBloom"')}{spark('left:12%;top:14%;width:108px')}{spark('right:28%;bottom:12%;width:37px', '#E0281A')}</div></div>
 <div class="wrap"><div class="txt">
@@ -316,6 +348,7 @@ home = f'''<section class="hero" id="top">
 {story()}
 <section class="sec deco"><div class="wrap"><p class="state" data-lit>Most growth problems are one problem wearing different masks. Our job is to find which one.</p><p class="state-by" data-reveal>— The Fig Crew</p></div>
 {ring('right:-17vw;top:50%;margin-top:-17vw;width:34vw', 30)}{spark('right:12vw;top:16%;width:98px')}{spark('right:24vw;bottom:18%;width:34px', '#E0281A')}</section>
+{clients_strip()}
 {problems()}
 {diag_section()}
 {services_preview()}
