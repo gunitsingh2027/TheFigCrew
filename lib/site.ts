@@ -14,3 +14,13 @@ export const SOCIAL = {
  * Can also be set at build time with NEXT_PUBLIC_FORM_ENDPOINT.
  */
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+
+/** Default share image (Open Graph / Twitter), 1200x630. Generated from app/opengraph-image.png. */
+export const OG_IMAGE = [
+  {
+    url: "/opengraph-image.png",
+    width: 1200,
+    height: 630,
+    alt: "The Fig Crew: growth consulting for stalled businesses",
+  },
+];

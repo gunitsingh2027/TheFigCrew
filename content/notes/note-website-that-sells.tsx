@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Your website looks great. Does it sell? · Founder Notes · The Fig Crew",
-  description: "A founder’s checklist for a site that earns its keep, not just compliments.",
+  description:
+    "A founder’s checklist for a website that sells, not just one that gets compliments: what to fix so visitors turn into leads and customers.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Your website looks great. Does it sell? · Founder Notes · The Fig Crew",
-    description: "A founder’s checklist for a site that earns its keep, not just compliments.",
+    description:
+      "A founder’s checklist for a website that sells, not just one that gets compliments: what to fix so visitors turn into leads and customers.",
   },
 };
 
@@ -160,7 +167,7 @@ export default function NoteWebsiteThatSells() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

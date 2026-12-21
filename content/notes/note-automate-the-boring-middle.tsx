@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Automate the boring middle · Founder Notes · The Fig Crew",
-  description: "Lead routing, follow-ups, reporting: the three automations we set up first, and why.",
+  description:
+    "Lead routing, follow-ups and reporting: the three automations we set up first for growing businesses, why they matter, and where growth leaks.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Automate the boring middle · Founder Notes · The Fig Crew",
-    description: "Lead routing, follow-ups, reporting: the three automations we set up first, and why.",
+    description:
+      "Lead routing, follow-ups and reporting: the three automations we set up first for growing businesses, why they matter, and where growth leaks.",
   },
 };
 
@@ -159,7 +166,7 @@ export default function NoteAutomateTheBoringMiddle() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

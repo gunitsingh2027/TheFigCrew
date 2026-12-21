@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
     canonical: "/approach/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Our Growth Consulting Process: Listen, Find, Fix, Fly | Fig Crew",
     description:
       "A four-stage growth process with an exit test at every stage: diagnose the constraint, fix it in 90 days, then compound.",
@@ -68,11 +73,10 @@ export default function ApproachPage() {
               <div className="media" data-img="">
                 <video
                   data-auto=""
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   poster="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=72"
                   aria-label="A team working through a plan around a table"
                 >
@@ -311,7 +315,7 @@ export default function ApproachPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

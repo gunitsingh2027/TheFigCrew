@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -10,13 +11,19 @@ export const metadata: Metadata = {
   title: {
     absolute: "Founder Notes: Growth Strategy, Marketing & Automation Blog | Fig Crew",
   },
-  description: "Short, plain articles on growth strategy, marketing ROI, websites and automation for founders.",
+  description:
+    "Founder Notes: short, plain articles on growth strategy, marketing ROI, websites and automation for founders whose growth has stalled.",
   alternates: {
     canonical: "/notes/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Founder Notes: Growth Strategy, Marketing & Automation Blog | Fig Crew",
-    description: "Short, plain articles on growth strategy, marketing ROI, websites and automation for founders.",
+    description:
+      "Founder Notes: short, plain articles on growth strategy, marketing ROI, websites and automation for founders whose growth has stalled.",
     url: "/notes/",
   },
 };
@@ -263,7 +270,7 @@ export default function NotesPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>
@@ -299,7 +306,7 @@ export default function NotesPage() {
               {
                 "By subscribing, you agree to receive occasional marketing emails from The Fig Crew — growth tips, Founder Notes, and updates. You can unsubscribe any time. See our "
               }
-              <Link href="/policies#privacy" target="_blank" rel="noopener">
+              <Link href="/policies#privacy" target="_blank" rel="noopener noreferrer">
                 Privacy Policy
               </Link>
               .

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -37,6 +38,10 @@ export const metadata: Metadata = {
     canonical: "/contact/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Book a Growth Discovery Call | The Fig Crew",
     description:
       "Tell us where growth is stuck. One honest conversation with a founder, no pitch deck. Serving India, UAE, Australia, Canada, NZ & US.",
@@ -92,7 +97,7 @@ export default function ContactPage() {
                 <a
                   href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                   target="_blank"
-                  rel="noopener"
+                  rel="noopener noreferrer"
                 >
                   <Icon name="message-circle" />
                   Message us on WhatsApp
@@ -225,7 +230,7 @@ export default function ContactPage() {
                         {
                           "I’d like to receive occasional emails from The Fig Crew — growth tips, Founder Notes, and updates. You can unsubscribe any time. See our "
                         }
-                        <Link href="/policies#privacy" target="_blank" rel="noopener">
+                        <Link href="/policies#privacy" target="_blank" rel="noopener noreferrer">
                           Privacy Policy
                         </Link>
                         .

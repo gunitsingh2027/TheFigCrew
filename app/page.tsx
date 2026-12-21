@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -13,6 +14,10 @@ export const metadata: Metadata = {
     canonical: "/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Growth Consulting for Stalled Businesses | The Fig Crew",
     description:
       "Growth consultants for founders in India, UAE, Australia, Canada, NZ & the US. We find why growth stalled, then fix strategy, marketing, tech & automation.",
@@ -245,114 +250,310 @@ export default function HomePage() {
           <div className="cmarq">
             <div className="tr">
               <div className="cl">
-                <img src="/assets/clients/kenning.png" alt="Kenning" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/kenning.png"
+                  alt="Kenning"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ohm.png" alt="OHM One Heritage Media" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/ohm.png"
+                  alt="OHM One Heritage Media"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/mealgiri.png" alt="Mealgiri" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/mealgiri.png"
+                  alt="Mealgiri"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ink.png" alt="Ink" loading="lazy" />
+                <img width="187" height="71" decoding="async" src="/assets/clients/ink.png" alt="Ink" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/chili-dhaaga.png" alt="Chili Dhaaga" loading="lazy" />
+                <img
+                  width="175"
+                  height="110"
+                  decoding="async"
+                  src="/assets/clients/chili-dhaaga.png"
+                  alt="Chili Dhaaga"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/bulwark-health.png" alt="Bulwark Health" loading="lazy" />
+                <img
+                  width="186"
+                  height="76"
+                  decoding="async"
+                  src="/assets/clients/bulwark-health.png"
+                  alt="Bulwark Health"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/peppy-papaya.png" alt="Peppy Papaya" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/peppy-papaya.png"
+                  alt="Peppy Papaya"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/matter.png" alt="Matter" loading="lazy" />
+                <img
+                  width="180"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/matter.png"
+                  alt="Matter"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/canvas-laugh-club.png" alt="Canvas Laugh Club" loading="lazy" />
+                <img
+                  width="158"
+                  height="99"
+                  decoding="async"
+                  src="/assets/clients/canvas-laugh-club.png"
+                  alt="Canvas Laugh Club"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/canvas-literature-club.png" alt="Canvas Literature Club" loading="lazy" />
+                <img
+                  width="266"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/canvas-literature-club.png"
+                  alt="Canvas Literature Club"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ns-tyres.png" alt="NS Tyres" loading="lazy" />
+                <img
+                  width="500"
+                  height="84"
+                  decoding="async"
+                  src="/assets/clients/ns-tyres.png"
+                  alt="NS Tyres"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/hom.png" alt="HOM" loading="lazy" />
+                <img width="454" height="269" decoding="async" src="/assets/clients/hom.png" alt="HOM" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/kollide.png" alt="Kollide" loading="lazy" />
+                <img
+                  width="406"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/kollide.png"
+                  alt="Kollide"
+                  loading="lazy"
+                />
               </div>
               <div className="cl dk">
-                <img src="/assets/clients/drive-design-studio.png" alt="Drive Design Studio" loading="lazy" />
+                <img
+                  width="985"
+                  height="114"
+                  decoding="async"
+                  src="/assets/clients/drive-design-studio.png"
+                  alt="Drive Design Studio"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/allcare.png" alt="Allcare" loading="lazy" />
+                <img
+                  width="132"
+                  height="67"
+                  decoding="async"
+                  src="/assets/clients/allcare.png"
+                  alt="Allcare"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/samespace.png" alt="Samespace" loading="lazy" />
+                <img
+                  width="385"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/samespace.png"
+                  alt="Samespace"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ihg.png" alt="IHG Hotels & Resorts" loading="lazy" />
+                <img
+                  width="500"
+                  height="180"
+                  decoding="async"
+                  src="/assets/clients/ihg.png"
+                  alt="IHG Hotels & Resorts"
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/radisson.png" alt="Radisson Hotels" loading="lazy" />
+                <img
+                  width="288"
+                  height="69"
+                  decoding="async"
+                  src="/assets/clients/radisson.png"
+                  alt="Radisson Hotels"
+                  loading="lazy"
+                />
               </div>
             </div>
             <div className="tr" aria-hidden="true">
               <div className="cl">
-                <img src="/assets/clients/kenning.png" alt="" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/kenning.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ohm.png" alt="" loading="lazy" />
+                <img width="184" height="184" decoding="async" src="/assets/clients/ohm.png" alt="" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/mealgiri.png" alt="" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/mealgiri.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ink.png" alt="" loading="lazy" />
+                <img width="187" height="71" decoding="async" src="/assets/clients/ink.png" alt="" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/chili-dhaaga.png" alt="" loading="lazy" />
+                <img
+                  width="175"
+                  height="110"
+                  decoding="async"
+                  src="/assets/clients/chili-dhaaga.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/bulwark-health.png" alt="" loading="lazy" />
+                <img
+                  width="186"
+                  height="76"
+                  decoding="async"
+                  src="/assets/clients/bulwark-health.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/peppy-papaya.png" alt="" loading="lazy" />
+                <img
+                  width="184"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/peppy-papaya.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/matter.png" alt="" loading="lazy" />
+                <img width="180" height="184" decoding="async" src="/assets/clients/matter.png" alt="" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/canvas-laugh-club.png" alt="" loading="lazy" />
+                <img
+                  width="158"
+                  height="99"
+                  decoding="async"
+                  src="/assets/clients/canvas-laugh-club.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/canvas-literature-club.png" alt="" loading="lazy" />
+                <img
+                  width="266"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/canvas-literature-club.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ns-tyres.png" alt="" loading="lazy" />
+                <img
+                  width="500"
+                  height="84"
+                  decoding="async"
+                  src="/assets/clients/ns-tyres.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/hom.png" alt="" loading="lazy" />
+                <img width="454" height="269" decoding="async" src="/assets/clients/hom.png" alt="" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/kollide.png" alt="" loading="lazy" />
+                <img
+                  width="406"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/kollide.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl dk">
-                <img src="/assets/clients/drive-design-studio.png" alt="" loading="lazy" />
+                <img
+                  width="985"
+                  height="114"
+                  decoding="async"
+                  src="/assets/clients/drive-design-studio.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/allcare.png" alt="" loading="lazy" />
+                <img width="132" height="67" decoding="async" src="/assets/clients/allcare.png" alt="" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/samespace.png" alt="" loading="lazy" />
+                <img
+                  width="385"
+                  height="184"
+                  decoding="async"
+                  src="/assets/clients/samespace.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
               <div className="cl">
-                <img src="/assets/clients/ihg.png" alt="" loading="lazy" />
+                <img width="500" height="180" decoding="async" src="/assets/clients/ihg.png" alt="" loading="lazy" />
               </div>
               <div className="cl">
-                <img src="/assets/clients/radisson.png" alt="" loading="lazy" />
+                <img
+                  width="288"
+                  height="69"
+                  decoding="async"
+                  src="/assets/clients/radisson.png"
+                  alt=""
+                  loading="lazy"
+                />
               </div>
             </div>
           </div>
@@ -1099,11 +1300,10 @@ export default function HomePage() {
                 <div className="vid" data-img="">
                   <video
                     data-auto=""
-                    autoPlay
                     muted
                     loop
                     playsInline
-                    preload="metadata"
+                    preload="none"
                     poster="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=72"
                     aria-label="A founding team working together around a table"
                   >
@@ -1246,7 +1446,7 @@ export default function HomePage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

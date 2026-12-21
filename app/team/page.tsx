@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -10,13 +11,19 @@ export const metadata: Metadata = {
   title: {
     absolute: "The Team: Mohit Handa, Gaurav Bhatt & Gunit Singh | The Fig Crew",
   },
-  description: "Meet the three founders who do the work: backgrounds, results and how to reach them.",
+  description:
+    "Meet the three founders who do the work at The Fig Crew: Mohit Handa, Gaurav Bhatt and Gunit Singh. Backgrounds, results and how to reach them.",
   alternates: {
     canonical: "/team/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "The Team: Mohit Handa, Gaurav Bhatt & Gunit Singh | The Fig Crew",
-    description: "Meet the three founders who do the work: backgrounds, results and how to reach them.",
+    description:
+      "Meet the three founders who do the work at The Fig Crew: Mohit Handa, Gaurav Bhatt and Gunit Singh. Backgrounds, results and how to reach them.",
     url: "/team/",
   },
 };
@@ -57,7 +64,14 @@ export default function TeamPage() {
             <div className="team">
               <article className="member" data-reveal="" data-tilt="">
                 <div className="ph">
-                  <img src="/assets/mohit-handa.jpg" alt="Mohit Handa, co-founder of The Fig Crew" loading="lazy" />
+                  <img
+                    width="800"
+                    height="1066"
+                    decoding="async"
+                    src="/assets/mohit-handa.jpg"
+                    alt="Mohit Handa, co-founder of The Fig Crew"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="in">
                   <h3>Mohit Handa</h3>
@@ -77,7 +91,14 @@ export default function TeamPage() {
               </article>
               <article className="member" data-reveal="" data-tilt="">
                 <div className="ph">
-                  <img src="/assets/gaurav-bhatt.jpg" alt="Gaurav Bhatt, co-founder of The Fig Crew" loading="lazy" />
+                  <img
+                    width="800"
+                    height="1001"
+                    decoding="async"
+                    src="/assets/gaurav-bhatt.jpg"
+                    alt="Gaurav Bhatt, co-founder of The Fig Crew"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="in">
                   <h3>Gaurav Bhatt</h3>
@@ -97,7 +118,14 @@ export default function TeamPage() {
               </article>
               <article className="member" data-reveal="" data-tilt="">
                 <div className="ph">
-                  <img src="/assets/gunit-singh.jpg" alt="Gunit Singh, co-founder of The Fig Crew" loading="lazy" />
+                  <img
+                    width="544"
+                    height="680"
+                    decoding="async"
+                    src="/assets/gunit-singh.jpg"
+                    alt="Gunit Singh, co-founder of The Fig Crew"
+                    loading="lazy"
+                  />
                 </div>
                 <div className="in">
                   <h3>Gunit Singh</h3>
@@ -231,7 +259,7 @@ export default function TeamPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>
@@ -298,7 +326,7 @@ export default function TeamPage() {
                   {
                     "I’d like to receive occasional emails from The Fig Crew — growth tips, Founder Notes, and updates. You can unsubscribe any time. See our "
                   }
-                  <Link href="/policies#privacy" target="_blank" rel="noopener">
+                  <Link href="/policies#privacy" target="_blank" rel="noopener noreferrer">
                     Privacy Policy
                   </Link>
                   .

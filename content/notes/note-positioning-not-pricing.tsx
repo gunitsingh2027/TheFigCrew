@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Your pricing isn’t the problem. Your positioning is. · Founder Notes · The Fig Crew",
-  description: "How to tell an offer problem from a traffic problem before you spend another rupee.",
+  description:
+    "Thinking of dropping prices? How to tell a positioning problem from a pricing or traffic problem before you spend another rupee.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Your pricing isn’t the problem. Your positioning is. · Founder Notes · The Fig Crew",
-    description: "How to tell an offer problem from a traffic problem before you spend another rupee.",
+    description:
+      "Thinking of dropping prices? How to tell a positioning problem from a pricing or traffic problem before you spend another rupee.",
   },
 };
 
@@ -177,7 +184,7 @@ export default function NotePositioningNotPricing() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

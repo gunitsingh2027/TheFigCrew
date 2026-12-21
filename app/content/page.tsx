@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -53,6 +54,10 @@ export const metadata: Metadata = {
     canonical: "/content/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Content Marketing, UGC & Video for Founders | The Fig Crew",
     description:
       "Content strategy, copy, social, reels and video production built to move buyers to a decision, not to collect likes.",
@@ -109,6 +114,9 @@ export default function ContentPage() {
               </span>
               <div className="media" data-img="">
                 <img
+                  srcSet="https://images.unsplash.com/photo-1757845524683-611470b2d7ce?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1757845524683-611470b2d7ce?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1757845524683-611470b2d7ce?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1757845524683-611470b2d7ce?auto=format&fit=crop&w=1600&q=72 1600w"
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  fetchPriority="high"
                   src="https://images.unsplash.com/photo-1757845524683-611470b2d7ce?auto=format&fit=crop&w=1400&q=72"
                   alt="A filmmaker’s desk with cameras, lenses and editing monitors"
                   loading="eager"
@@ -417,7 +425,7 @@ export default function ContentPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

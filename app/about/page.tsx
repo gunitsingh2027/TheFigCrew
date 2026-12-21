@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -16,6 +17,10 @@ export const metadata: Metadata = {
     canonical: "/about/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "About The Fig Crew | Founder-Led Growth Advisors",
     description:
       "A founder-led crew of strategy, marketing, technology and operations operators who diagnose before they advise and stay until it works.",
@@ -122,11 +127,10 @@ export default function AboutPage() {
               <div className="vid" data-img="">
                 <video
                   data-auto=""
-                  autoPlay
                   muted
                   loop
                   playsInline
-                  preload="metadata"
+                  preload="none"
                   poster="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1200&q=72"
                   aria-label="A business owner walking through growth charts"
                 >
@@ -286,7 +290,7 @@ export default function AboutPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

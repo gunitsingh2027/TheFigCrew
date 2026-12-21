@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -53,6 +54,10 @@ export const metadata: Metadata = {
     canonical: "/technology/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Conversion-Focused Web Design, E-commerce & Apps | The Fig Crew",
     description:
       "Websites, landing pages, Shopify/e-commerce and mobile apps designed to turn visitors into customers. CRO and maintenance included.",
@@ -109,6 +114,9 @@ export default function TechnologyPage() {
               </span>
               <div className="media" data-img="">
                 <img
+                  srcSet="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1600&q=72 1600w"
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  fetchPriority="high"
                   src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1400&q=72"
                   alt="Code on a laptop screen on a busy desk"
                   loading="eager"
@@ -418,7 +426,7 @@ export default function TechnologyPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

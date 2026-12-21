@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -53,6 +54,10 @@ export const metadata: Metadata = {
     canonical: "/strategy/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Growth Strategy Consulting & Growth Diagnostic | The Fig Crew",
     description:
       "Find the one constraint holding revenue back. Growth diagnostic, positioning, pricing, go-to-market plan and a 90-day roadmap for founders.",
@@ -110,6 +115,9 @@ export default function StrategyPage() {
               </span>
               <div className="media" data-img="">
                 <img
+                  srcSet="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=480&q=72 480w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=800&q=72 800w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1200&q=72 1200w, https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1600&q=72 1600w"
+                  sizes="(max-width: 900px) 100vw, 50vw"
+                  fetchPriority="high"
                   src="https://images.unsplash.com/photo-1557804506-669a67965ba0?auto=format&fit=crop&w=1400&q=72"
                   alt="A team mapping out a plan on a whiteboard"
                   loading="eager"
@@ -420,7 +428,7 @@ export default function StrategyPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

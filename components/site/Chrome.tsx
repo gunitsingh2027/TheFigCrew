@@ -134,7 +134,7 @@ export function Footer() {
                 <a href={`mailto:${EMAIL}`}>{EMAIL}</a>
               </li>
               <li>
-                <a href={WHATSAPP_URL} target="_blank" rel="noopener">
+                <a href={WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                   WhatsApp us
                 </a>
               </li>

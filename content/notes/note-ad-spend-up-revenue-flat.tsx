@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Why ad spend went up and revenue didn’t · Founder Notes · The Fig Crew",
-  description: "Four places money leaks between the click and the customer, and how to plug them.",
+  description:
+    "Ad spend up, revenue flat? The four places money leaks between the click and the customer, and how founders can plug each one. A Founder Note.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Why ad spend went up and revenue didn’t · Founder Notes · The Fig Crew",
-    description: "Four places money leaks between the click and the customer, and how to plug them.",
+    description:
+      "Ad spend up, revenue flat? The four places money leaks between the click and the customer, and how founders can plug each one. A Founder Note.",
   },
 };
 
@@ -152,7 +159,7 @@ export default function NoteAdSpendUpRevenueFlat() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

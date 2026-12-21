@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "The hidden cost of five agencies · Founder Notes · The Fig Crew",
-  description: "Every vendor reports a win. So why isn’t the business growing?",
+  description:
+    "Every agency reports a win, yet the business isn’t growing. The hidden cost of running ads, SEO, social, web and CRM through five vendors.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "The hidden cost of five agencies · Founder Notes · The Fig Crew",
-    description: "Every vendor reports a win. So why isn’t the business growing?",
+    description:
+      "Every agency reports a win, yet the business isn’t growing. The hidden cost of running ads, SEO, social, web and CRM through five vendors.",
   },
 };
 
@@ -147,7 +154,7 @@ export default function NoteHiddenCostOfFiveAgencies() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

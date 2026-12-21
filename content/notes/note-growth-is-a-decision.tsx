@@ -1,14 +1,21 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
   title: "Growth isn’t a channel. It’s a decision. · Founder Notes · The Fig Crew",
-  description: "Why adding channels rarely fixes a stall, and the one decision that usually does.",
+  description:
+    "Why adding marketing channels rarely fixes a growth stall, and the one decision founders need to make first. A Founder Note on growth strategy.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Growth isn’t a channel. It’s a decision. · Founder Notes · The Fig Crew",
-    description: "Why adding channels rarely fixes a stall, and the one decision that usually does.",
+    description:
+      "Why adding marketing channels rarely fixes a growth stall, and the one decision founders need to make first. A Founder Note on growth strategy.",
   },
 };
 
@@ -164,7 +171,7 @@ export default function NoteGrowthIsADecision() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

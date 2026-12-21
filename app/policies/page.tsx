@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { Icon } from "@/components/icons";
 
 import { JsonLd } from "@/components/JsonLd";
@@ -6,11 +7,19 @@ import { breadcrumbs } from "@/lib/schema";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/policies/" },
+  // Placeholder text until the real policies are published: keep it out of search results.
+  robots: { index: false, follow: true },
   title: "Policies · The Fig Crew",
-  description: "Privacy policy and terms of use for The Fig Crew.",
+  description:
+    "Privacy policy and terms of use for The Fig Crew, the growth consulting firm operated by The Five Misfits LLP. Contact hello@thefigcrew.com with questions.",
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "Policies · The Fig Crew",
-    description: "Privacy policy and terms of use for The Fig Crew.",
+    description:
+      "Privacy policy and terms of use for The Fig Crew, the growth consulting firm operated by The Five Misfits LLP. Contact hello@thefigcrew.com with questions.",
   },
 };
 

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
@@ -53,6 +54,10 @@ export const metadata: Metadata = {
     canonical: "/automation/",
   },
   openGraph: {
+    siteName: "The Fig Crew",
+    images: OG_IMAGE,
+    locale: "en_IN",
+    type: "website",
     title: "AI Workflow Automation, CRM & Lead Routing | The Fig Crew",
     description:
       "Take manual work out of growth: CRM setup, lead routing, follow-up automation, AI workflows and live revenue dashboards.",
@@ -110,6 +115,8 @@ export default function AutomationPage() {
               </span>
               <div className="media" data-img="">
                 <img
+                  width="1344"
+                  height="756"
                   src="/assets/automation-hero.jpg"
                   alt="Automated workflows and dashboards running across laptops on a desk"
                   loading="eager"
@@ -419,7 +426,7 @@ export default function AutomationPage() {
                 className="btn ghost"
                 href="https://wa.me/919711293173?text=Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business."
                 target="_blank"
-                rel="noopener"
+                rel="noopener noreferrer"
                 data-magnetic=""
               >
                 <span>WhatsApp us</span>

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { OG_IMAGE } from "@/lib/site";
 import { notFound } from "next/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { getNote, NOTES } from "@/content/notes";
@@ -22,7 +23,15 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     ...note.metadata,
     title: { absolute: `${note.headline} | The Fig Crew` },
     alternates: { canonical: path },
-    openGraph: { ...note.metadata.openGraph, type: "article", url: path, section: note.section },
+    openGraph: {
+      ...note.metadata.openGraph,
+      siteName: "The Fig Crew",
+      images: OG_IMAGE,
+      locale: "en_IN",
+      type: "article",
+      url: path,
+      section: note.section,
+    },
   };
 }
 
