@@ -52,12 +52,14 @@ def logo():
     return (f'<svg viewBox="66 64 576 122" role="img" aria-label="The Fig Crew"><g transform="translate(60 60)">'
             + b[b.find('>') + 1:-6] + f'</g>{WORDMARK}</svg>')
 
-def btn(text, href, cls='', arrow='arrow-right', mag=True):
+def btn(text, href, cls='', arrow='arrow-right', mag=True, target=''):
     m = ' data-magnetic' if mag else ''
-    return f'<a class="btn {cls}" href="{href}"{m}><span>{text}</span><span class="ar">{ic(arrow)}</span></a>'
+    t = f' target="{target}" rel="noopener"' if target else ''
+    return f'<a class="btn {cls}" href="{href}"{t}{m}><span>{text}</span><span class="ar">{ic(arrow)}</span></a>'
 
 def BOOK(cls=''): return btn('Book a discovery call', 'contact.html', cls)
 WA = 'https://wa.me/919711293173?text=' + 'Hi%20The%20Fig%20Crew%2C%20I%27d%20like%20to%20talk%20about%20growing%20my%20business.'
+WA_ATTR = ' target="_blank" rel="noopener"'
 EMAIL = 'hello@thefigcrew.com'
 ASSET_V = '20261216'  # bump when CSS/JS change so browsers fetch fresh files
 INDEXABLE = False  # flip to True when content is ready for search engines
@@ -130,7 +132,7 @@ def footer():
 <div><p class="say">Stuck? Let’s find the one move that gets you moving.</p>{BOOK()}</div>
 <div><h4>Services</h4><ul>{svc}<li><a href="services.html">All services</a></li></ul></div>
 <div><h4>Company</h4><ul><li><a href="about.html">About</a></li><li><a href="approach.html">Approach</a></li><li><a href="team.html">Team</a></li><li><a href="notes.html">Founder Notes</a></li><li><a href="contact.html">Contact</a></li></ul></div>
-<div><h4>Talk to the crew</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}">WhatsApp us</a></li></ul><div class="soc" style="margin-top:24px">{soc}</div></div>
+<div><h4>Talk to the crew</h4><ul><li><a href="mailto:{EMAIL}">{EMAIL}</a></li><li><a href="{WA}"{WA_ATTR}>WhatsApp us</a></li></ul><div class="soc" style="margin-top:24px">{soc}</div></div>
 </div>
 <div class="legal"><span>© <span class="yr">2026</span> The Fig Crew · The Five Misfits LLP</span><span><a href="policies.html">Privacy policy</a> · <a href="policies.html#terms">Terms of use</a></span></div>
 </div><div class="huge" aria-hidden="true">Find the breakthrough.</div></footer>
@@ -149,7 +151,7 @@ def cta_band(title='Stuck? Let’s find the <span class="pill">one move</span> t
 <div class="wrap" style="position:relative">
 <h2 class="h1" data-split>{title}</h2>
 <p class="lead" data-reveal>{lead}</p>
-<div class="acts" data-reveal>{BOOK()}{btn('WhatsApp us', WA, 'ghost', 'message-circle')}</div>
+<div class="acts" data-reveal>{BOOK()}{btn('WhatsApp us', WA, 'ghost', 'message-circle', target='_blank')}</div>
 </div></section>'''
 
 def page(fn, active, title, desc, search, body):
@@ -333,6 +335,7 @@ def clients_strip():
         return ''.join(out)
     return f'''<section class="sec tight clients-strip" aria-label="Clients"><div class="wrap"><div class="ctop"><span class="over" data-reveal>Brands that trust the crew</span></div></div>
 <div class="cmarq"><div class="tr">{track(False)}</div><div class="tr" aria-hidden="true">{track(True)}</div></div>
+<div class="wrap"><p class="fine" style="text-align:center;margin-top:clamp(20px,2.4vw,28px)">*Logos shown represent past clients of The Fig Crew or its Founders. No endorsement or testimonial is implied.</p></div>
 </section>'''
 
 home = f'''<section class="hero" id="top">
@@ -689,7 +692,7 @@ contact = f'''<section class="deco">{ring('right:-14vw;bottom:-6vw;width:30vw', 
 <h1 class="h1" data-split>Let’s find your <span class="pill">breakthrough.</span></h1>
 <p class="lead" data-reveal>Tell us where growth is stuck. We’ll come to the call having read it, ready to ask the real question.</p>
 <ol class="next" data-reveal><li><div><b>Tell us what’s stuck</b><p>Three short steps. About two minutes.</p></div></li><li><div><b>We read it before we call</b><p>So the first conversation isn’t spent on basics.</p></div></li><li><div><b>One honest conversation</b><p>No pitch deck. If we’re not the right fit, we’ll say so.</p></div></li></ol>
-<div class="direct" data-reveal><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a href="{WA}">{ic('message-circle')}Message us on WhatsApp</a><a href="https://www.linkedin.com/company/thefigcrew/">{ic('linkedin')}The Fig Crew on LinkedIn</a></div>
+<div class="direct" data-reveal><a href="mailto:{EMAIL}">{ic('mail')}{EMAIL}</a><a href="{WA}"{WA_ATTR}>{ic('message-circle')}Message us on WhatsApp</a><a href="https://www.linkedin.com/company/thefigcrew/">{ic('linkedin')}The Fig Crew on LinkedIn</a></div>
 </div>
 <div class="fcard" data-reveal>
 <form id="book" novalidate>
