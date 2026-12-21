@@ -3,14 +3,60 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { Faq, type FaqItem } from "@/components/Faq";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "Which tools do you work with?",
+    a: "HubSpot, Zoho, Google Workspace, Zapier, Make, n8n, WhatsApp Business and more. We start with what you have.",
+  },
+  {
+    q: "Do we need a CRM first?",
+    a: "No. If you don’t have one, we’ll recommend and set up the simplest one that fits how you sell.",
+  },
+  {
+    q: "Will AI replace our team?",
+    a: "No. It takes the repetitive work off their plate so they can focus on customers and growth.",
+  },
+  {
+    q: "Can you automate WhatsApp?",
+    a: "Yes, through the WhatsApp Business Platform and within Meta’s rules on templates and consent.",
+  },
+  {
+    q: "How soon will something be live?",
+    a: "We aim to ship the first useful automation early, so you see value before the bigger build is finished.",
+  },
+  {
+    q: "What happens if something breaks?",
+    a: "Every automation is documented and monitored. We agree a support plan for fixes and changes before we hand over.",
+  },
+  {
+    q: "Is our data safe?",
+    a: "We follow least-access principles, document every integration, and hand over full ownership of accounts and data.",
+  },
+  {
+    q: "Do we own what you build?",
+    a: "Yes. Workflows, accounts and documentation are set up in your name.",
+  },
+];
+
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, service } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Automation & AI workflows · The Fig Crew",
+  title: {
+    absolute: "AI Workflow Automation, CRM & Lead Routing | The Fig Crew",
+  },
   description:
-    "When growth runs on spreadsheets and memory, it stops scaling. We automate the busy middle so your team can do the work that grows.",
+    "Take manual work out of growth: CRM setup, lead routing, follow-up automation, AI workflows and live revenue dashboards.",
+  alternates: {
+    canonical: "/automation/",
+  },
   openGraph: {
-    title: "Automation & AI workflows · The Fig Crew",
+    title: "AI Workflow Automation, CRM & Lead Routing | The Fig Crew",
     description:
-      "When growth runs on spreadsheets and memory, it stops scaling. We automate the busy middle so your team can do the work that grows.",
+      "Take manual work out of growth: CRM setup, lead routing, follow-up automation, AI workflows and live revenue dashboards.",
+    url: "/automation/",
   },
 };
 
@@ -25,9 +71,9 @@ export default function AutomationPage() {
                 Automation & AI workflows
               </span>
               <h1 className="h1" data-split="">
-                {"Take the "}
-                <span className="pill">manual</span>
-                {" work out of growth."}
+                {"AI workflow automation and CRM for "}
+                <span className="pill">growing</span>
+                {" businesses."}
               </h1>
               <p className="lead" data-reveal="">
                 When growth runs on spreadsheets and memory, it stops scaling. We automate the busy middle so your team
@@ -335,98 +381,7 @@ export default function AutomationPage() {
             <h2 className="h2" data-split="" style={{ margin: "20px 0 48px" }}>
               Straight answers.
             </h2>
-            <div className="acc" data-reveal="">
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Which tools do you work with?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      HubSpot, Zoho, Google Workspace, Zapier, Make, n8n, WhatsApp Business and more. We start with what
-                      you have.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Do we need a CRM first?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      No. If you don’t have one, we’ll recommend and set up the simplest one that fits how you sell.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Will AI replace our team?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>No. It takes the repetitive work off their plate so they can focus on customers and growth.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Can you automate WhatsApp?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Yes, through the WhatsApp Business Platform and within Meta’s rules on templates and consent.</p>
-                  </div>
-                </details>
-              </div>
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    How soon will something be live?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      We aim to ship the first useful automation early, so you see value before the bigger build is
-                      finished.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What happens if something breaks?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Every automation is documented and monitored. We agree a support plan for fixes and changes before
-                      we hand over.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Is our data safe?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      We follow least-access principles, document every integration, and hand over full ownership of
-                      accounts and data.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Do we own what you build?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Yes. Workflows, accounts and documentation are set up in your name.</p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         <section className="band cta-band" data-nav="dark">
@@ -476,6 +431,20 @@ export default function AutomationPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Services", path: "/services/" },
+          { name: "Automation", path: "/automation/" },
+        ])}
+      />
+      <JsonLd
+        data={service({
+          name: "AI workflow automation, CRM & lead routing",
+          serviceType: "Business process automation",
+          path: "/automation/",
+          description: "CRM setup, lead routing, follow-up automation, AI workflows and live revenue dashboards.",
+        })}
+      />
     </>
   );
 }

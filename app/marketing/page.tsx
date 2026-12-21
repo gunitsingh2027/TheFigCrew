@@ -3,14 +3,60 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { Faq, type FaqItem } from "@/components/Faq";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "Do you replace our current agency?",
+    a: "Sometimes. Often we start by connecting what you already have, then take over the channels that need it.",
+  },
+  {
+    q: "Which channels do you run?",
+    a: "Meta, Google Ads, LinkedIn, SEO, local SEO, influencer and UGC programmes, and social. We pick by your buyer, not by what we like.",
+  },
+  {
+    q: "What are AEO and GEO, and do we need them?",
+    a: "Answer Engine Optimisation and Generative Engine Optimisation help your business get named in AI answers from tools like ChatGPT, Gemini and Perplexity. As more buyers ask AI before they search, it’s worth building in alongside SEO.",
+  },
+  {
+    q: "How soon will we see results?",
+    a: "Quick wins often show within weeks. Compounding growth takes a quarter or two. We won’t promise overnight.",
+  },
+  {
+    q: "Who owns the ad accounts and data?",
+    a: "You do. We work inside your accounts, so the history, audiences and data stay with your business.",
+  },
+  {
+    q: "Is there a minimum ad budget?",
+    a: "There’s no fixed minimum. If a budget is too small to learn from, we’ll say so, and suggest where else the money would work harder.",
+  },
+  {
+    q: "How do you work with influencers?",
+    a: "We find creators who fit your buyer, brief them clearly and track what each one brings in, so you renew the ones that sell.",
+  },
+  {
+    q: "How do you report?",
+    a: "One live dashboard and a monthly review: spend, leads, customers and revenue by channel, plus what we’re changing next.",
+  },
+];
+
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, service } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Marketing that earns its keep · The Fig Crew",
+  title: {
+    absolute: "Performance Marketing, Google Ads & SEO/AEO/GEO | The Fig Crew",
+  },
   description:
-    "Every channel we run is tied to pipeline and revenue. You’ll see what’s working, and stop paying for what isn’t.",
+    "Marketing tied to pipeline and revenue: Google Ads, SEO, answer-engine (AEO) and generative-engine (GEO) optimisation, influencer/UGC and attribution.",
+  alternates: {
+    canonical: "/marketing/",
+  },
   openGraph: {
-    title: "Marketing that earns its keep · The Fig Crew",
+    title: "Performance Marketing, Google Ads & SEO/AEO/GEO | The Fig Crew",
     description:
-      "Every channel we run is tied to pipeline and revenue. You’ll see what’s working, and stop paying for what isn’t.",
+      "Marketing tied to pipeline and revenue: Google Ads, SEO, answer-engine (AEO) and generative-engine (GEO) optimisation, influencer/UGC and attribution.",
+    url: "/marketing/",
   },
 };
 
@@ -25,7 +71,7 @@ export default function MarketingPage() {
                 Marketing
               </span>
               <h1 className="h1" data-split="">
-                {"Marketing that "}
+                {"Performance marketing that "}
                 <span className="pill">earns</span>
                 {" its keep."}
               </h1>
@@ -338,108 +384,7 @@ export default function MarketingPage() {
             <h2 className="h2" data-split="" style={{ margin: "20px 0 48px" }}>
               Straight answers.
             </h2>
-            <div className="acc" data-reveal="">
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Do you replace our current agency?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Sometimes. Often we start by connecting what you already have, then take over the channels that
-                      need it.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Which channels do you run?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Meta, Google Ads, LinkedIn, SEO, local SEO, influencer and UGC programmes, and social. We pick by
-                      your buyer, not by what we like.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What are AEO and GEO, and do we need them?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Answer Engine Optimisation and Generative Engine Optimisation help your business get named in AI
-                      answers from tools like ChatGPT, Gemini and Perplexity. As more buyers ask AI before they search,
-                      it’s worth building in alongside SEO.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How soon will we see results?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Quick wins often show within weeks. Compounding growth takes a quarter or two. We won’t promise
-                      overnight.
-                    </p>
-                  </div>
-                </details>
-              </div>
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Who owns the ad accounts and data?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      You do. We work inside your accounts, so the history, audiences and data stay with your business.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Is there a minimum ad budget?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      There’s no fixed minimum. If a budget is too small to learn from, we’ll say so, and suggest where
-                      else the money would work harder.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How do you work with influencers?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      We find creators who fit your buyer, brief them clearly and track what each one brings in, so you
-                      renew the ones that sell.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How do you report?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      One live dashboard and a monthly review: spend, leads, customers and revenue by channel, plus what
-                      we’re changing next.
-                    </p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         <section className="band cta-band" data-nav="dark">
@@ -489,6 +434,21 @@ export default function MarketingPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Services", path: "/services/" },
+          { name: "Marketing", path: "/marketing/" },
+        ])}
+      />
+      <JsonLd
+        data={service({
+          name: "Performance marketing, Google Ads & SEO/AEO/GEO",
+          serviceType: "Performance marketing",
+          path: "/marketing/",
+          description:
+            "Marketing tied to pipeline and revenue: Google Ads, SEO, answer-engine (AEO) and generative-engine (GEO) optimisation, influencer/UGC and attribution.",
+        })}
+      />
     </>
   );
 }

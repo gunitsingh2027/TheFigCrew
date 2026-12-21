@@ -3,14 +3,23 @@ import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Services · The Fig Crew",
+  title: {
+    absolute: "Growth Consulting & Marketing Services for Founders | Fig Crew",
+  },
   description:
-    "Growth strategy, marketing, content, technology and automation from The Fig Crew, brought together in one plan for founders.",
+    "Five disciplines, one plan: growth strategy, performance marketing, content, web & e-commerce, and AI automation. Start with a growth diagnostic.",
+  alternates: {
+    canonical: "/services/",
+  },
   openGraph: {
-    title: "Services · The Fig Crew",
+    title: "Growth Consulting & Marketing Services for Founders | Fig Crew",
     description:
-      "Growth strategy, marketing, content, technology and automation from The Fig Crew, brought together in one plan for founders.",
+      "Five disciplines, one plan: growth strategy, performance marketing, content, web & e-commerce, and AI automation. Start with a growth diagnostic.",
+    url: "/services/",
   },
 };
 
@@ -28,8 +37,8 @@ export default function ServicesPage() {
                 Services
               </span>
               <h1 className="h1" data-split="">
-                {"Five disciplines. "}
-                <span className="pill">One plan.</span>
+                {"Growth consulting services, built as "}
+                <span className="pill">one plan.</span>
               </h1>
               <p className="lead" data-reveal="">
                 We don’t sell hours or packages. We find the constraint, then bring the right mix of strategy,
@@ -328,6 +337,7 @@ export default function ServicesPage() {
           </div>
         </section>
       </main>
+      <JsonLd data={breadcrumbs([{ name: "Services", path: "/services/" }])} />
     </>
   );
 }

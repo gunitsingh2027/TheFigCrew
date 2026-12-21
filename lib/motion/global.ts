@@ -185,7 +185,11 @@ export function curtainIn(onCovered: () => void) {
   env.lenis?.stop();
   document.documentElement.classList.remove("menu-open");
   $(".burger")?.setAttribute("aria-expanded", "false");
-  gsap.fromTo(curtain, { y: 0, yPercent: 101 }, { yPercent: 0, duration: 0.75, ease: "expo.inOut", onComplete: onCovered });
+  gsap.fromTo(
+    curtain,
+    { y: 0, yPercent: 101 },
+    { yPercent: 0, duration: 0.75, ease: "expo.inOut", onComplete: onCovered },
+  );
 }
 
 /** Lift the curtain off the new page; scroll motion starts shortly after. */

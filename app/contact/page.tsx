@@ -3,14 +3,44 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { Faq, type FaqItem } from "@/components/Faq";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "What happens on the discovery call?",
+    a: "We ask about your numbers, your team and your customers, and share an honest first read on where growth might be stuck. No slides, no hard sell.",
+  },
+  {
+    q: "Who will I speak to?",
+    a: "One of our founders. The people you meet are the people who do the work.",
+  },
+  {
+    q: "Do you work with businesses globally?",
+    a: "Yes. We work with founders across India, the UAE, Australia, Canada, the US and Europe.",
+  },
+  {
+    q: "What does an engagement cost?",
+    a: "It depends on the constraint and the mix of work it takes to fix it. We’ll scope it with you after the diagnostic, so you only pay for what moves the numbers.",
+  },
+];
+
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Book a discovery call · The Fig Crew",
+  title: {
+    absolute: "Book a Growth Discovery Call | The Fig Crew",
+  },
   description:
-    "Book a discovery call with The Fig Crew. Tell us where growth is stuck and we’ll come ready to ask the real question.",
+    "Tell us where growth is stuck. One honest conversation with a founder, no pitch deck. Serving India, UAE, Australia, Canada, NZ & US.",
+  alternates: {
+    canonical: "/contact/",
+  },
   openGraph: {
-    title: "Book a discovery call · The Fig Crew",
+    title: "Book a Growth Discovery Call | The Fig Crew",
     description:
-      "Book a discovery call with The Fig Crew. Tell us where growth is stuck and we’ll come ready to ask the real question.",
+      "Tell us where growth is stuck. One honest conversation with a founder, no pitch deck. Serving India, UAE, Australia, Canada, NZ & US.",
+    url: "/contact/",
   },
 };
 
@@ -253,57 +283,11 @@ export default function ContactPage() {
             <h2 className="h2" data-split="" style={{ margin: "20px 0 48px" }}>
               Fair questions.
             </h2>
-            <div className="acc" data-reveal="">
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    What happens on the discovery call?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      We ask about your numbers, your team and your customers, and share an honest first read on where
-                      growth might be stuck. No slides, no hard sell.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Who will I speak to?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>One of our founders. The people you meet are the people who do the work.</p>
-                  </div>
-                </details>
-              </div>
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Do you work with businesses globally?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Yes. We work with founders across India, the UAE, Australia, Canada, the US and Europe.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What does an engagement cost?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      It depends on the constraint and the mix of work it takes to fix it. We’ll scope it with you after
-                      the diagnostic, so you only pay for what moves the numbers.
-                    </p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
       </main>
+      <JsonLd data={breadcrumbs([{ name: "Contact", path: "/contact/" }])} />
     </>
   );
 }

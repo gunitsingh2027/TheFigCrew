@@ -1,7 +1,11 @@
 import type { Metadata } from "next";
 import { Icon } from "@/components/icons";
 
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
+
 export const metadata: Metadata = {
+  alternates: { canonical: "/policies/" },
   title: "Policies · The Fig Crew",
   description: "Privacy policy and terms of use for The Fig Crew.",
   openGraph: {
@@ -41,6 +45,7 @@ export default function PoliciesPage() {
           </div>
         </section>
       </main>
+      <JsonLd data={breadcrumbs([{ name: "Policies", path: "/policies/" }])} />
     </>
   );
 }

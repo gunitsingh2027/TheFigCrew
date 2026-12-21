@@ -3,14 +3,60 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { Faq, type FaqItem } from "@/components/Faq";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "Do you only build new sites?",
+    a: "No. Often the fastest win is fixing the journey on the site you already have.",
+  },
+  {
+    q: "Which platforms do you use?",
+    a: "Whatever fits the job and your team: custom builds, WordPress, Shopify, Webflow and more.",
+  },
+  {
+    q: "How long does a website take?",
+    a: "It depends on scope. You’ll get a timeline with milestones in the proposal, and see work in progress every week.",
+  },
+  {
+    q: "Will we be able to edit it ourselves?",
+    a: "Yes. We set up a CMS and show your team how to update pages without a developer.",
+  },
+  {
+    q: "Can you move us from our old site without losing rankings?",
+    a: "Yes. We map old pages to new ones, set up redirects and check search performance after launch.",
+  },
+  {
+    q: "Is SEO part of the build?",
+    a: "Yes: fast pages, clean structure, proper metadata and content built for how people search, including AI answers.",
+  },
+  {
+    q: "Can you look after hosting and maintenance?",
+    a: "Yes: domains, hosting, updates, backups and security.",
+  },
+  {
+    q: "Who owns the code and accounts?",
+    a: "You do. Domains, hosting, code and analytics are set up in your name.",
+  },
+];
+
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, service } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Websites & products that sell · The Fig Crew",
+  title: {
+    absolute: "Conversion-Focused Web Design, E-commerce & Apps | The Fig Crew",
+  },
   description:
-    "Your site is your hardest-working salesperson, or your most expensive brochure. We build for the first one.",
+    "Websites, landing pages, Shopify/e-commerce and mobile apps designed to turn visitors into customers. CRO and maintenance included.",
+  alternates: {
+    canonical: "/technology/",
+  },
   openGraph: {
-    title: "Websites & products that sell · The Fig Crew",
+    title: "Conversion-Focused Web Design, E-commerce & Apps | The Fig Crew",
     description:
-      "Your site is your hardest-working salesperson, or your most expensive brochure. We build for the first one.",
+      "Websites, landing pages, Shopify/e-commerce and mobile apps designed to turn visitors into customers. CRO and maintenance included.",
+    url: "/technology/",
   },
 };
 
@@ -25,7 +71,7 @@ export default function TechnologyPage() {
                 Technology
               </span>
               <h1 className="h1" data-split="">
-                {"Websites and products that "}
+                {"Conversion-focused websites and products that "}
                 <span className="pill">sell.</span>
               </h1>
               <p className="lead" data-reveal="">
@@ -334,92 +380,7 @@ export default function TechnologyPage() {
             <h2 className="h2" data-split="" style={{ margin: "20px 0 48px" }}>
               Straight answers.
             </h2>
-            <div className="acc" data-reveal="">
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Do you only build new sites?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>No. Often the fastest win is fixing the journey on the site you already have.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Which platforms do you use?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Whatever fits the job and your team: custom builds, WordPress, Shopify, Webflow and more.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How long does a website take?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      It depends on scope. You’ll get a timeline with milestones in the proposal, and see work in
-                      progress every week.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Will we be able to edit it ourselves?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Yes. We set up a CMS and show your team how to update pages without a developer.</p>
-                  </div>
-                </details>
-              </div>
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Can you move us from our old site without losing rankings?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Yes. We map old pages to new ones, set up redirects and check search performance after launch.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Is SEO part of the build?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Yes: fast pages, clean structure, proper metadata and content built for how people search,
-                      including AI answers.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Can you look after hosting and maintenance?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Yes: domains, hosting, updates, backups and security.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Who owns the code and accounts?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>You do. Domains, hosting, code and analytics are set up in your name.</p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         <section className="band cta-band" data-nav="dark">
@@ -469,6 +430,21 @@ export default function TechnologyPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Services", path: "/services/" },
+          { name: "Technology", path: "/technology/" },
+        ])}
+      />
+      <JsonLd
+        data={service({
+          name: "Conversion-focused web design, e-commerce & apps",
+          serviceType: "Web design and development",
+          path: "/technology/",
+          description:
+            "Websites, landing pages, Shopify/e-commerce and mobile apps designed to turn visitors into customers, with CRO and maintenance.",
+        })}
+      />
     </>
   );
 }

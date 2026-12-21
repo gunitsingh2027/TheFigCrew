@@ -4,13 +4,19 @@ import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
 export const metadata: Metadata = {
-  title: "The Fig Crew · Growth advisors for founders",
+  title: {
+    absolute: "Growth Consulting for Stalled Businesses | The Fig Crew",
+  },
   description:
-    "The Fig Crew finds what’s holding your growth back and builds the strategy, marketing, content, technology and automation to fix it. Book a discovery call.",
+    "Growth consultants for founders in India, UAE, Australia, Canada, NZ & the US. We find why growth stalled, then fix strategy, marketing, tech & automation.",
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
-    title: "The Fig Crew · Growth advisors for founders",
+    title: "Growth Consulting for Stalled Businesses | The Fig Crew",
     description:
-      "The Fig Crew finds what’s holding your growth back and builds the strategy, marketing, content, technology and automation to fix it. Book a discovery call.",
+      "Growth consultants for founders in India, UAE, Australia, Canada, NZ & the US. We find why growth stalled, then fix strategy, marketing, tech & automation.",
+    url: "/",
   },
 };
 
@@ -45,8 +51,9 @@ export default function HomePage() {
                 {" for Stalled Businesses."}
               </h1>
               <p className="lead" data-reveal="">
-                We find what’s holding your growth back, then build the strategy, marketing, technology and automation
-                to fix it. Side by side, until it works.
+                Growth consulting for founders: strategy, marketing, SEO/AEO/GEO and AI automation in one crew. We find
+                what’s holding your growth back, then build the strategy, marketing, technology and automation to fix
+                it. Side by side, until it works.
               </p>
               <div className="acts" data-reveal="">
                 <Link className="btn " href="/contact" data-magnetic="">

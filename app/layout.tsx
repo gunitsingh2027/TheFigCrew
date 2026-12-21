@@ -2,13 +2,23 @@ import type { Metadata, Viewport } from "next";
 import { Curtain, Drawer, Footer, Loader } from "@/components/site/Chrome";
 import { Header } from "@/components/site/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
+import { JsonLd } from "@/components/JsonLd";
+import { organization, website } from "@/lib/schema";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "The Fig Crew",
-  robots: { index: false, follow: false },
+  description:
+    "Founder-led growth consulting for stalled businesses: strategy, marketing, SEO/AEO/GEO, websites and AI automation in one crew.",
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1 },
+  },
+  openGraph: { type: "website", siteName: "The Fig Crew", locale: "en_IN" },
+  twitter: { card: "summary_large_image" },
   icons: {
     icon: { url: "/assets/favicon.svg", type: "image/svg+xml" },
     apple: "/assets/apple-touch-icon-180.png",
@@ -41,6 +51,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {children}
         <Footer />
         <MotionProvider />
+        <JsonLd data={organization} />
+        <JsonLd data={website} />
       </body>
     </html>
   );

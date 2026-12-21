@@ -3,14 +3,21 @@ import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Founder Notes · The Fig Crew",
-  description:
-    "Founder Notes: short, plain articles on strategy, marketing, technology and automation for growing businesses.",
+  title: {
+    absolute: "Founder Notes: Growth Strategy, Marketing & Automation Blog | Fig Crew",
+  },
+  description: "Short, plain articles on growth strategy, marketing ROI, websites and automation for founders.",
+  alternates: {
+    canonical: "/notes/",
+  },
   openGraph: {
-    title: "Founder Notes · The Fig Crew",
-    description:
-      "Founder Notes: short, plain articles on strategy, marketing, technology and automation for growing businesses.",
+    title: "Founder Notes: Growth Strategy, Marketing & Automation Blog | Fig Crew",
+    description: "Short, plain articles on growth strategy, marketing ROI, websites and automation for founders.",
+    url: "/notes/",
   },
 };
 
@@ -28,8 +35,9 @@ export default function NotesPage() {
                 Founder Notes
               </span>
               <h1 className="h1" data-split="">
-                {"Growth isn’t a channel. It’s a "}
-                <span className="pill">decision.</span>
+                {"Founder Notes: the "}
+                <span className="pill">growth strategy</span>
+                {" blog."}
               </h1>
               <p className="lead" data-reveal="">
                 Short, plain notes on what actually moves growth, from the founders who do the work.
@@ -316,6 +324,7 @@ export default function NotesPage() {
           </p>
         </div>
       </div>
+      <JsonLd data={breadcrumbs([{ name: "Founder Notes", path: "/notes/" }])} />
     </>
   );
 }

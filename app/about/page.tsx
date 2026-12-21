@@ -3,12 +3,23 @@ import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "About · The Fig Crew",
-  description: "The Fig Crew is a founder-led growth crew that diagnoses before it advises and stays until it works.",
+  title: {
+    absolute: "About The Fig Crew | Founder-Led Growth Advisors",
+  },
+  description:
+    "A founder-led crew of strategy, marketing, technology and operations operators who diagnose before they advise and stay until it works.",
+  alternates: {
+    canonical: "/about/",
+  },
   openGraph: {
-    title: "About · The Fig Crew",
-    description: "The Fig Crew is a founder-led growth crew that diagnoses before it advises and stays until it works.",
+    title: "About The Fig Crew | Founder-Led Growth Advisors",
+    description:
+      "A founder-led crew of strategy, marketing, technology and operations operators who diagnose before they advise and stay until it works.",
+    url: "/about/",
   },
 };
 
@@ -31,7 +42,8 @@ export default function AboutPage() {
                 {" the leap."}
               </h1>
               <p className="lead" data-reveal="">
-                We sit beside founders, find the one move that changes everything, and make it happen, together.
+                A founder-led growth advisory: we sit beside founders, find the one move that changes everything, and
+                make it happen, together.
               </p>
               <div className="acts" data-reveal="">
                 <Link className="btn " href="/contact" data-magnetic="">
@@ -286,6 +298,7 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      <JsonLd data={breadcrumbs([{ name: "About", path: "/about/" }])} />
     </>
   );
 }

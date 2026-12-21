@@ -3,14 +3,60 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { Faq, type FaqItem } from "@/components/Faq";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "How long does the diagnostic take?",
+    a: "About three weeks: two weeks of listening across your numbers, team and customers, then a week to find and name the constraint.",
+  },
+  {
+    q: "What do you need from us?",
+    a: "Access to sales, marketing and finance numbers, a few hours with the founders, and time with the people closest to customers. We can’t find the real problem from the outside.",
+  },
+  {
+    q: "What if the answer isn’t marketing?",
+    a: "Then we’ll tell you. Sometimes it’s the offer, the pricing, the sales process or operations. Truth first.",
+  },
+  {
+    q: "How is this different from a consulting report?",
+    a: "A report describes the problem. We name one constraint, agree the first move with you, and stay to run it with your team.",
+  },
+  {
+    q: "Can you work alongside our existing team and agencies?",
+    a: "Yes. Often the fastest win is getting the people you already have working on one plan, against one set of numbers.",
+  },
+  {
+    q: "What happens after the diagnostic?",
+    a: "You get a 90-day roadmap with owners. You can run it yourselves, or we run it with you across marketing, content, technology and automation.",
+  },
+  {
+    q: "What does the diagnostic cost?",
+    a: "It depends on the size and complexity of the business. We scope it with you after the discovery call, so you know the full cost before we start.",
+  },
+  {
+    q: "Do you work with early-stage startups?",
+    a: "There’s no fixed revenue cutoff. What matters is real traction: paying customers and enough history in the numbers for us to find the constraint.",
+  },
+];
+
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, service } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Growth strategy & diagnosis · The Fig Crew",
+  title: {
+    absolute: "Growth Strategy Consulting & Growth Diagnostic | The Fig Crew",
+  },
   description:
-    "Most growth problems are one problem wearing different masks. We find which one, name it plainly, and build the plan around it.",
+    "Find the one constraint holding revenue back. Growth diagnostic, positioning, pricing, go-to-market plan and a 90-day roadmap for founders.",
+  alternates: {
+    canonical: "/strategy/",
+  },
   openGraph: {
-    title: "Growth strategy & diagnosis · The Fig Crew",
+    title: "Growth Strategy Consulting & Growth Diagnostic | The Fig Crew",
     description:
-      "Most growth problems are one problem wearing different masks. We find which one, name it plainly, and build the plan around it.",
+      "Find the one constraint holding revenue back. Growth diagnostic, positioning, pricing, go-to-market plan and a 90-day roadmap for founders.",
+    url: "/strategy/",
   },
 };
 
@@ -25,7 +71,7 @@ export default function StrategyPage() {
                 Growth strategy & diagnosis
               </span>
               <h1 className="h1" data-split="">
-                {"Find the "}
+                {"Growth strategy consulting: find the "}
                 <span className="pill">real</span>
                 {" reason growth stalled."}
               </h1>
@@ -336,108 +382,7 @@ export default function StrategyPage() {
             <h2 className="h2" data-split="" style={{ margin: "20px 0 48px" }}>
               Straight answers.
             </h2>
-            <div className="acc" data-reveal="">
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    How long does the diagnostic take?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      About three weeks: two weeks of listening across your numbers, team and customers, then a week to
-                      find and name the constraint.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What do you need from us?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Access to sales, marketing and finance numbers, a few hours with the founders, and time with the
-                      people closest to customers. We can’t find the real problem from the outside.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What if the answer isn’t marketing?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Then we’ll tell you. Sometimes it’s the offer, the pricing, the sales process or operations. Truth
-                      first.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How is this different from a consulting report?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      A report describes the problem. We name one constraint, agree the first move with you, and stay to
-                      run it with your team.
-                    </p>
-                  </div>
-                </details>
-              </div>
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Can you work alongside our existing team and agencies?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Yes. Often the fastest win is getting the people you already have working on one plan, against one
-                      set of numbers.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What happens after the diagnostic?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      You get a 90-day roadmap with owners. You can run it yourselves, or we run it with you across
-                      marketing, content, technology and automation.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    What does the diagnostic cost?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      It depends on the size and complexity of the business. We scope it with you after the discovery
-                      call, so you know the full cost before we start.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Do you work with early-stage startups?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      There’s no fixed revenue cutoff. What matters is real traction: paying customers and enough
-                      history in the numbers for us to find the constraint.
-                    </p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         <section className="band cta-band" data-nav="dark">
@@ -487,6 +432,21 @@ export default function StrategyPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Services", path: "/services/" },
+          { name: "Growth Strategy", path: "/strategy/" },
+        ])}
+      />
+      <JsonLd
+        data={service({
+          name: "Growth strategy consulting & growth diagnostic",
+          serviceType: "Growth strategy consulting",
+          path: "/strategy/",
+          description:
+            "Find the one constraint holding revenue back: growth diagnostic, positioning, pricing, go-to-market plan and a 90-day roadmap.",
+        })}
+      />
     </>
   );
 }

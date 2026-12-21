@@ -3,14 +3,23 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Our approach · The Fig Crew",
+  title: {
+    absolute: "Our Growth Consulting Process: Listen, Find, Fix, Fly | Fig Crew",
+  },
   description:
-    "Listen, Find, Fix, Fly: how The Fig Crew takes founders from stuck to unstoppable, with an exit test at every stage.",
+    "A four-stage growth process with an exit test at every stage: diagnose the constraint, fix it in 90 days, then compound.",
+  alternates: {
+    canonical: "/approach/",
+  },
   openGraph: {
-    title: "Our approach · The Fig Crew",
+    title: "Our Growth Consulting Process: Listen, Find, Fix, Fly | Fig Crew",
     description:
-      "Listen, Find, Fix, Fly: how The Fig Crew takes founders from stuck to unstoppable, with an exit test at every stage.",
+      "A four-stage growth process with an exit test at every stage: diagnose the constraint, fix it in 90 days, then compound.",
+    url: "/approach/",
   },
 };
 
@@ -25,8 +34,9 @@ export default function ApproachPage() {
                 Our approach
               </span>
               <h1 className="h1" data-split="">
-                {"From stuck to "}
-                <span className="pill">unstoppable.</span>
+                {"A growth consulting process with an "}
+                <span className="pill">exit test</span>
+                {" at every stage."}
               </h1>
               <p className="lead" data-reveal="">
                 A clear arc from first conversation to compounding growth, with an exit test at every stage so you
@@ -313,6 +323,7 @@ export default function ApproachPage() {
           </div>
         </section>
       </main>
+      <JsonLd data={breadcrumbs([{ name: "Approach", path: "/approach/" }])} />
     </>
   );
 }

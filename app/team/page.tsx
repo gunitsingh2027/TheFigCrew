@@ -3,12 +3,21 @@ import Link from "next/link";
 import { Bloom, Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, people } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Team · The Fig Crew",
-  description: "Meet the founders of The Fig Crew: Mohit Handa, Gaurav Bhatt and Gunit Singh.",
+  title: {
+    absolute: "The Team: Mohit Handa, Gaurav Bhatt & Gunit Singh | The Fig Crew",
+  },
+  description: "Meet the three founders who do the work: backgrounds, results and how to reach them.",
+  alternates: {
+    canonical: "/team/",
+  },
   openGraph: {
-    title: "Team · The Fig Crew",
-    description: "Meet the founders of The Fig Crew: Mohit Handa, Gaurav Bhatt and Gunit Singh.",
+    title: "The Team: Mohit Handa, Gaurav Bhatt & Gunit Singh | The Fig Crew",
+    description: "Meet the three founders who do the work: backgrounds, results and how to reach them.",
+    url: "/team/",
   },
 };
 
@@ -316,6 +325,10 @@ export default function TeamPage() {
           </p>
         </div>
       </div>
+      <JsonLd data={breadcrumbs([{ name: "Team", path: "/team/" }])} />
+      {people.map((p) => (
+        <JsonLd key={p.name} data={p} />
+      ))}
     </>
   );
 }

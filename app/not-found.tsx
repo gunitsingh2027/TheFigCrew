@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Spark } from "@/components/brand";
 
-export const metadata: Metadata = { title: "Page not found · The Fig Crew" };
+export const metadata: Metadata = { title: "Page not found · The Fig Crew", robots: { index: false, follow: true } };
 
 export default function NotFound() {
   return (

@@ -3,14 +3,60 @@ import Link from "next/link";
 import { Ring, Spark } from "@/components/brand";
 import { Icon } from "@/components/icons";
 
+import { Faq, type FaqItem } from "@/components/Faq";
+
+const FAQ: FaqItem[] = [
+  {
+    q: "Do you handle shoots end to end?",
+    a: "Yes. We plan, script, shoot and edit. Locations, crew and talent are agreed in the scope before anything is booked.",
+  },
+  {
+    q: "How much content will we get each month?",
+    a: "It depends on your goals and channels. We agree the volume and formats up front, so there are no surprises.",
+  },
+  {
+    q: "Can founders appear without losing hours to it?",
+    a: "Yes. We batch-record in short sessions and turn one conversation into weeks of posts, clips and articles.",
+  },
+  {
+    q: "Will you follow our brand guidelines?",
+    a: "Always. If you don’t have guidelines yet, we’ll set up simple templates so everything looks like it came from one place.",
+  },
+  {
+    q: "Who owns the content?",
+    a: "You do: final files and raw footage. For creator and UGC content, we agree usage rights with each creator before we shoot.",
+  },
+  {
+    q: "How do you measure content?",
+    a: "By what it does: saves, shares, replies, clicks, leads and assisted sales, not just views.",
+  },
+  {
+    q: "Can you make content for ads as well as organic?",
+    a: "Yes. We produce variations for testing, so the ads team can find winners faster.",
+  },
+  {
+    q: "Do you write long-form and SEO content?",
+    a: "Yes. Long-form is planned with the SEO, AEO and GEO work, so it ranks and gets cited, not just published.",
+  },
+];
+
+import { JsonLd } from "@/components/JsonLd";
+import { breadcrumbs, service } from "@/lib/schema";
+
 export const metadata: Metadata = {
-  title: "Content that does the selling · The Fig Crew",
+  title: {
+    absolute: "Content Marketing, UGC & Video for Founders | The Fig Crew",
+  },
   description:
-    "Words, reels and videos built around what your buyers need to hear before they say yes. Made to move the numbers, not just fill a calendar.",
+    "Content strategy, copy, social, reels and video production built to move buyers to a decision, not to collect likes.",
+  alternates: {
+    canonical: "/content/",
+  },
   openGraph: {
-    title: "Content that does the selling · The Fig Crew",
+    title: "Content Marketing, UGC & Video for Founders | The Fig Crew",
     description:
-      "Words, reels and videos built around what your buyers need to hear before they say yes. Made to move the numbers, not just fill a calendar.",
+      "Content strategy, copy, social, reels and video production built to move buyers to a decision, not to collect likes.",
+    url: "/content/",
   },
 };
 
@@ -25,7 +71,7 @@ export default function ContentPage() {
                 Content production
               </span>
               <h1 className="h1" data-split="">
-                {"Content that does the "}
+                {"Content marketing that does the "}
                 <span className="pill">selling.</span>
               </h1>
               <p className="lead" data-reveal="">
@@ -333,102 +379,7 @@ export default function ContentPage() {
             <h2 className="h2" data-split="" style={{ margin: "20px 0 48px" }}>
               Straight answers.
             </h2>
-            <div className="acc" data-reveal="">
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Do you handle shoots end to end?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Yes. We plan, script, shoot and edit. Locations, crew and talent are agreed in the scope before
-                      anything is booked.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How much content will we get each month?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      It depends on your goals and channels. We agree the volume and formats up front, so there are no
-                      surprises.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Can founders appear without losing hours to it?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Yes. We batch-record in short sessions and turn one conversation into weeks of posts, clips and
-                      articles.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Will you follow our brand guidelines?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Always. If you don’t have guidelines yet, we’ll set up simple templates so everything looks like
-                      it came from one place.
-                    </p>
-                  </div>
-                </details>
-              </div>
-              <div className="acc-col">
-                <details>
-                  <summary>
-                    Who owns the content?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      You do: final files and raw footage. For creator and UGC content, we agree usage rights with each
-                      creator before we shoot.
-                    </p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    How do you measure content?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>By what it does: saves, shares, replies, clicks, leads and assisted sales, not just views.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Can you make content for ads as well as organic?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>Yes. We produce variations for testing, so the ads team can find winners faster.</p>
-                  </div>
-                </details>
-                <details>
-                  <summary>
-                    Do you write long-form and SEO content?
-                    <span className="pm" />
-                  </summary>
-                  <div className="ans">
-                    <p>
-                      Yes. Long-form is planned with the SEO, AEO and GEO work, so it ranks and gets cited, not just
-                      published.
-                    </p>
-                  </div>
-                </details>
-              </div>
-            </div>
+            <Faq items={FAQ} />
           </div>
         </section>
         <section className="band cta-band" data-nav="dark">
@@ -478,6 +429,20 @@ export default function ContentPage() {
           </div>
         </section>
       </main>
+      <JsonLd
+        data={breadcrumbs([
+          { name: "Services", path: "/services/" },
+          { name: "Content", path: "/content/" },
+        ])}
+      />
+      <JsonLd
+        data={service({
+          name: "Content marketing, UGC & video",
+          serviceType: "Content marketing",
+          path: "/content/",
+          description: "Content strategy, copy, social, reels and video production built to move buyers to a decision.",
+        })}
+      />
     </>
   );
 }
