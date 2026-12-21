@@ -582,12 +582,14 @@ page('about.html', 'about.html', 'About · The Fig Crew',
 # ============================================================ TEAM
 TEAM = [
     dict(n='Mohit Handa', r='Co-founder', i='MH', photo='assets/mohit-handa.jpg',
-         bio='13+ years turning marketing from a cost centre into page-one rankings and 2x–5x growth, Mohit creates content on growth, strategy, marketing and AI-led automation, chases the best meal in every city he visits, and is always planning the next trip.',
+         bio='13+ years turning marketing from a cost centre into revenue: hotel operations with IHG and Radisson, marketing leadership at a global EOR and payroll platform, and SEO work that moved clients from page sixteen to page one with 2x–5x growth. Mohit leads The Fig Crew’s business growth, strategy and marketing: the plans, the content and the systems that make them stick. A food connoisseur at heart, he chases the best meal in every city he visits and is always planning the next trip.',
          ln='https://www.linkedin.com/in/mohit-handa/'),
     dict(n='Gaurav Bhatt', r='Co-founder', i='GB', photo='assets/gaurav-bhatt.jpg',
          bio='Eleven years turning founder-dependent businesses into systems that run without them: a restaurant and QSR in Dehradun, a subscription meal business that reached 1,000 customers in six months, and a D2C literature platform he took to ₹25 lakh in four months. Gaurav builds The Fig Crew’s operating side: process, pipelines, dashboards. He is a restaurateur first, drives whenever he gets the chance, and takes any excuse to head for the hills.',
          ln='https://www.linkedin.com/in/gaurav-bhatt-business-growth-partner/'),
-    dict(n='Gunit Singh', r='Co-founder', i='GS', photo=None, bio=None, ln='https://www.linkedin.com/company/thefigcrew/'),
+    dict(n='Gunit Singh', r='Co-founder', i='GS', photo='assets/gunit-singh.jpg',
+         bio='Seven years of turning ideas into revenue: a computer science graduate who moved from data into a Founder’s Office, ran strategy and operations for a consulting group, and co-founded a meal subscription business that reached 1,000 customers in six months. Gunit leads The Fig Crew’s strategy and GTM side: positioning, growth plans and the tech that ties them together. A proud misfit, he spends his spare hours dreaming up modifications for cars he doesn’t own yet.',
+         ln='https://www.linkedin.com/company/thefigcrew/'),
 ]
 def team_cards():
     def ph(k, d):
