@@ -77,12 +77,12 @@ def video_tag(mid, poster, label):
     return f'<video data-auto autoplay muted loop playsinline preload="metadata" poster="{img(poster, 1200)}" aria-label="{label}"><source src="{vid(mid)}" type="video/mp4"></video>'
 
 NAV = [('services.html', 'Services'), ('approach.html', 'Approach'), ('about.html', 'About'), ('team.html', 'Team'), ('notes.html', 'Founder Notes')]
-SERVICES = [  # slug, short, title, line, petal index
+SERVICES = [  # slug, short, title, line, petal index (cycles 0-3; 5th service wraps back to 0)
     ('strategy.html', 'Growth Strategy', 'Growth strategy & diagnosis', 'Find the real reason growth stalled.', 0),
     ('marketing.html', 'Marketing', 'Marketing that earns its keep', 'Channels tied to pipeline and revenue.', 1),
-    ('content.html', 'Content', 'Content that does the selling', 'Words, reels and video that move buyers.', 1),
-    ('technology.html', 'Technology', 'Websites & products that sell', 'Sites, stores and apps built to convert.', 2),
-    ('automation.html', 'Automation', 'Automation & AI workflows', 'Take the manual work out of growth.', 3),
+    ('content.html', 'Content', 'Content that does the selling', 'Words, reels and video that move buyers.', 2),
+    ('technology.html', 'Technology', 'Websites & products that sell', 'Sites, stores and apps built to convert.', 3),
+    ('automation.html', 'Automation', 'Automation & AI workflows', 'Take the manual work out of growth.', 0),
 ]
 
 def head(title, desc, search):
