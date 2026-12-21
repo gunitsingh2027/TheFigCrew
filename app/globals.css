@@ -1,7 +1,9 @@
 @import "../styles/site.css";
 @import "../styles/pages.css";
 
-/* Headings are split into words after hydration; keep them from flashing in before that. */
-.js [data-split]:not([data-split-done]) {
-  visibility: hidden;
+/* The hero (first section) paints straight away instead of waiting for JavaScript to fade it in.
+   This keeps the largest text on screen out of the "reveal" queue, which is what makes the page fast. */
+.js main > section:first-of-type [data-reveal] {
+  opacity: 1;
+  transform: none;
 }

@@ -33,7 +33,9 @@ export const env = {
   /** precise pointer (mouse) */
   FINE: false,
   lenis: null as Lenis | null,
-  /** resolves once the first-load intro (preloader) has finished */
+  /** true until the first page has booted: content already on screen is left still so it paints at once */
+  firstLoad: true,
+  /** resolves once the intro has finished */
   introDone: Promise.resolve() as Promise<void>,
 };
 

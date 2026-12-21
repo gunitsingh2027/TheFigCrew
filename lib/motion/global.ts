@@ -1,6 +1,6 @@
 /* Session-wide motion: smooth scroll, nav, menu, cursor, preloader and page-transition curtain. */
 import Lenis from "lenis";
-import { $, $$, detectEnv, env, gsap, ScrollTrigger, store } from "./env";
+import { $, $$, detectEnv, env, gsap, ScrollTrigger } from "./env";
 
 let started = false;
 
@@ -111,58 +111,11 @@ export function setMenu(open: boolean) {
   $$(".drawer a.big").forEach((a, i) => (a.style.transitionDelay = open ? 0.18 + i * 0.06 + "s" : "0s"));
 }
 
-/* ---------- First-load preloader ---------- */
+/* ---------- First load: no preloader, so the page paints immediately ---------- */
 function intro(): Promise<void> {
-  const html = document.documentElement;
-  const first = html.classList.contains("first");
-  store.set("tfc-seen", "1");
   const curtain = $(".curtain");
   if (curtain && !env.R) gsap.set(curtain, { y: 0, yPercent: 101 });
-  html.classList.remove("arriving");
-  const l = $(".loader");
-  if (env.R || !first || !l) {
-    html.classList.remove("first");
-    if (l) l.style.display = "none";
-    return Promise.resolve();
-  }
-  return new Promise((done) => {
-    const pts = $$(".lp", l),
-      n = $("b", l);
-    const dirs = [
-      [0, -60],
-      [60, 0],
-      [0, 60],
-      [-60, 0],
-    ];
-    pts.forEach((p, i) =>
-      gsap.set(p, { x: dirs[i][0], y: dirs[i][1], rotation: -90, opacity: 0, transformOrigin: "50% 50%" }),
-    );
-    const o = { v: 0 };
-    gsap.set(l, { clipPath: "inset(0 0 0% 0)" });
-    gsap
-      .timeline({
-        onComplete: () => {
-          l.style.display = "none";
-          html.classList.remove("first");
-        },
-      })
-      .to(pts, { x: 0, y: 0, rotation: 0, opacity: 1, duration: 1.1, ease: "expo.out", stagger: 0.09 }, 0)
-      .to(
-        o,
-        {
-          v: 100,
-          duration: 1.4,
-          ease: "power2.inOut",
-          onUpdate: () => {
-            if (n) n.textContent = String(Math.round(o.v)).padStart(3, "0");
-          },
-        },
-        0,
-      )
-      .to($("svg", l), { rotation: 90, scale: 0.85, duration: 0.6, ease: "power3.in" }, 1.25)
-      .to(l, { clipPath: "inset(0 0 100% 0)", duration: 0.9, ease: "expo.inOut" }, 1.55)
-      .add(() => done(), 1.75);
-  });
+  return Promise.resolve();
 }
 
 /* ---------- Page transitions ---------- */

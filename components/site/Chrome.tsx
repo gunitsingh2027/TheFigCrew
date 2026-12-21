@@ -3,22 +3,6 @@ import { Bloom } from "@/components/brand";
 import { Icon } from "@/components/icons";
 import { EMAIL, SOCIAL, WHATSAPP_URL } from "@/lib/site";
 
-/* First-visit preloader: petals fly in while the counter runs to 100. */
-export function Loader() {
-  return (
-    <div className="loader" aria-hidden="true">
-      <Bloom petal="lp" />
-      <div className="meta">
-        <span>The Fig Crew</span>
-        <span>
-          {"Finding the breakthrough "}
-          <b>000</b>
-        </span>
-      </div>
-    </div>
-  );
-}
-
 /* Page-transition curtain. */
 export function Curtain() {
   return (

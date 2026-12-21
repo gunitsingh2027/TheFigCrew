@@ -66,11 +66,14 @@ function litWords(el: HTMLElement) {
 /** Split headings into masked words before first paint; returns pairs for reveals(). */
 export function splits(): [HTMLElement, HTMLElement[]][] {
   if (env.R) return [];
-  return $$("[data-split]").map((el) => {
+  const first = env.firstLoad;
+  return $$("[data-split]").flatMap((el): [HTMLElement, HTMLElement[]][] => {
+    // On the first page load, headings already in view stay as rendered so they paint immediately.
+    if (first && el.getBoundingClientRect().top < innerHeight) return [];
     const ws = el.dataset.splitDone ? $$(".w>span", el) : splitWords(el);
     el.dataset.splitDone = "1";
     gsap.set(ws, { y: 0, yPercent: 105 });
-    return [el, ws];
+    return [[el, ws]];
   });
 }
 
@@ -555,17 +558,26 @@ export function bootPage(): () => void {
     anchors(o);
   });
   let alive = true;
+  const first = env.firstLoad;
+  env.firstLoad = false;
   env.introDone.then(() => {
     if (!alive || env.R) return;
-    ctx.add(() => {
-      reveals(SPLITS);
-      heroBloom(o);
-      bloomStory();
-      stackCards();
-      hScroll();
-      magnetic(o);
-    });
-    ScrollTrigger.refresh();
+    ctx.add(() => reveals(SPLITS));
+    // Scroll scenes, pins and hover effects aren't needed for the first paint: set them up when the
+    // browser is idle so they don't block the main thread while the page loads.
+    const rest = () => {
+      if (!alive) return;
+      ctx.add(() => {
+        heroBloom(o);
+        bloomStory();
+        stackCards();
+        hScroll();
+        magnetic(o);
+      });
+      ScrollTrigger.refresh();
+    };
+    if (first && "requestIdleCallback" in window) requestIdleCallback(rest, { timeout: 1500 });
+    else rest();
   });
   return () => {
     if (!alive) return;

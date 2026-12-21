@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Curtain, Drawer, Footer, Loader } from "@/components/site/Chrome";
+import { Curtain, Drawer, Footer } from "@/components/site/Chrome";
 import { Header } from "@/components/site/Header";
 import { MotionProvider } from "@/components/motion/MotionProvider";
 import { JsonLd } from "@/components/JsonLd";
@@ -54,8 +54,8 @@ const CSP = [
   "upgrade-insecure-requests",
 ].join("; ");
 
-/* Runs before first paint: opt in to motion styles, and flag a first visit for the preloader. */
-const BOOT = `{const h=document.documentElement;if(!matchMedia('(prefers-reduced-motion: reduce)').matches){h.classList.add('js');try{if(!sessionStorage.getItem('tfc-seen'))h.classList.add('first')}catch(e){}}}`;
+/* Runs before first paint: opt in to motion styles. */
+const BOOT = `if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('js')`;
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -67,7 +67,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="preconnect" href="https://images.unsplash.com" />
       </head>
       <body>
-        <Loader />
         <Curtain />
         <a className="sr" href="#main">
           Skip to content
