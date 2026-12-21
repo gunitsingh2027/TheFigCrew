@@ -1,6 +1,6 @@
 /* Interactive pieces: growth diagnostic, booking form, newsletter + careers modals. */
 import { $, $$, env, gsap, ScrollTrigger, scrollToEl, store } from "./env";
-import { EMAIL, FORM_ENDPOINT } from "@/lib/site";
+import { EMAIL, FORM_ENDPOINT, WEB3FORMS_KEY } from "@/lib/site";
 
 type Opts = { signal: AbortSignal };
 
@@ -67,15 +67,22 @@ function renderChips(box: HTMLElement, sel: string[]) {
   );
 }
 
-async function post(body: BodyInit, json: boolean) {
+/** Sends a submission to the inbox. Returns false (so the caller shows the email fallback) on any failure. */
+async function post(subject: string, fields: Record<string, string>) {
   if (!FORM_ENDPOINT) return false;
+  const body: Record<string, string> = { ...fields, subject, from_name: "The Fig Crew website", page: location.href };
+  if (WEB3FORMS_KEY) body.access_key = WEB3FORMS_KEY;
+  const reply = fields.email || fields.Email;
+  if (reply) body.replyto = reply;
   try {
     const r = await fetch(FORM_ENDPOINT, {
       method: "POST",
-      headers: json ? { "Content-Type": "application/json", Accept: "application/json" } : undefined,
-      body,
+      headers: { "Content-Type": "application/json", Accept: "application/json" },
+      body: JSON.stringify(body),
     });
-    return r.ok;
+    if (!r.ok) return false;
+    const j = (await r.json().catch(() => ({}))) as { success?: boolean };
+    return j.success !== false;
   } catch {
     return false;
   }
@@ -231,7 +238,9 @@ export function booking({ signal }: Opts) {
         `Best time: ${data.time || "-"}`,
         `Marketing emails OK: ${data.consent_marketing ? "Yes" : "No"}`,
       ];
-      const sent = await post(JSON.stringify(data), true);
+      const sent = await post("Discovery call: " + (data.company || data.name), {
+        ...Object.fromEntries(lines.map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 2)])),
+      });
       const done = $(".done")!;
       f.hidden = true;
       done.hidden = false;
@@ -348,7 +357,7 @@ export function newsletter(o: Opts) {
         input.focus();
         return;
       }
-      if (await post(JSON.stringify({ email, source: "founder-notes" }), true)) showSent(box);
+      if (await post("Founder Notes subscription", { email, source: "Founder Notes signup" })) showSent(box);
       else {
         box.classList.add("fallback");
         fallback.href = `mailto:${EMAIL}?subject=${encodeURIComponent("Subscribe to Founder Notes")}&body=${encodeURIComponent("Please add this email to the Founder Notes list: " + email)}`;
@@ -379,7 +388,18 @@ export function careers(o: Opts) {
       const name = $<HTMLInputElement>("#c-name", form)!.value.trim();
       const role = $<HTMLSelectElement>("#c-role", form)!.value;
       const location = $<HTMLInputElement>("#c-location", form)!.value.trim();
-      if (await post(new FormData(form), false)) showSent(box);
+      const cv = $<HTMLInputElement>("#c-cv", form)!.files?.[0];
+      const fd = new FormData(form);
+      const fields = {
+        Name: name,
+        email: emailInp.value.trim(),
+        "Role interested in": role || "-",
+        Location: location || "-",
+        CV: cv ? `${cv.name} (not attached: reply to this email to ask for it)` : "-",
+        "OK to keep on file": fd.get("consent_future") ? "Yes" : "No",
+        "Marketing emails OK": fd.get("consent_marketing") ? "Yes" : "No",
+      };
+      if (await post("Joining The Fig Crew: " + name, fields)) showSent(box);
       else {
         box.classList.add("fallback");
         const body = `Name: ${name}\nRole interested in: ${role || "-"}\nLocation: ${location || "-"}\n\nPlease attach your CV to this email before sending — it couldn’t be picked up automatically.`;

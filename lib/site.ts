@@ -9,11 +9,16 @@ export const SOCIAL = {
 };
 
 /**
- * Paste a form service URL (Formspree, HubSpot, Make, etc.) to receive booking, newsletter
- * and careers submissions directly. Left empty, forms fall back to a pre-filled email.
- * Can also be set at build time with NEXT_PUBLIC_FORM_ENDPOINT.
+ * Form delivery. Booking, newsletter and careers submissions are emailed straight to
+ * hello@thefigcrew.com through Web3Forms (free, 250 submissions a month). The access key is
+ * public by design: it only lets the site send to the inbox it was created for.
+ * Get one at https://web3forms.com with hello@thefigcrew.com, then set
+ * NEXT_PUBLIC_WEB3FORMS_KEY in .env.production. Without a key, forms fall back to a
+ * pre-filled email. NEXT_PUBLIC_FORM_ENDPOINT can point at another JSON form service instead.
  */
-export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT ?? "";
+export const WEB3FORMS_KEY = process.env.NEXT_PUBLIC_WEB3FORMS_KEY ?? "";
+export const FORM_ENDPOINT =
+  process.env.NEXT_PUBLIC_FORM_ENDPOINT || (WEB3FORMS_KEY ? "https://api.web3forms.com/submit" : "");
 
 /** Default share image (Open Graph / Twitter), 1200x630. Generated from app/opengraph-image.png. */
 export const OG_IMAGE = [
