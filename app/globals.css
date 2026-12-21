@@ -1,0 +1,7 @@
+@import "../styles/site.css";
+@import "../styles/pages.css";
+
+/* Headings are split into words after hydration; keep them from flashing in before that. */
+.js [data-split]:not([data-split-done]) {
+  visibility: hidden;
+}
