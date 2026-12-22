@@ -1,5 +1,5 @@
-:HL["/_next/static/chunks/42ucdd3q8fxn7.css","style"]
+:HL["/_next/static/chunks/282g0224dc_x7.css","style"]
 :HL["/fonts/figtree-600.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 2:[["children",{"s":"__PAGE__","h":160}]]
 1:[["children",{"s":"policies","h":64,"c":"$Q2"}]]
-0:{"b":"--yobQwLMZ0PFftbvyH15","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"UMIokn0MOycZDzb7g87v-","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
