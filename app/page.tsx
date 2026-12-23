@@ -45,14 +45,24 @@ export default function HomePage() {
               </span>
             </div>
           </div>
+          <div className="hero-watermark" aria-hidden="true">
+            <span className="ring" style={{ right: "-34vw", top: "-18vw", width: "100vw" }} data-ring="cw">
+              <Ring width={46} />
+            </span>
+            <span className="spark" style={{ left: "6%", top: "30%", width: "160px" }} data-pop="">
+              <Spark />
+            </span>
+          </div>
           <div className="wrap">
             <div className="txt">
               <span className="over" data-reveal="">
                 Growth advisors for founders
               </span>
               <h1 className="display" data-split="">
-                {"Scalable "}
-                <span className="pill">Growth</span>
+                <span className="nobreak">
+                  {"Scalable "}
+                  <span className="pill">Growth</span>
+                </span>
                 {" for Stalled Businesses."}
               </h1>
               <p className="lead" data-reveal="">
