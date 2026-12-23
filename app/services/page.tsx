@@ -142,7 +142,7 @@ export default function ServicesPage() {
             </div>
             <div className="pillar">
               <div className="pv c3" data-img="" data-cursor="Content">
-                <Bloom className="pb" petal="x" fills={["#DEDAD2", "#DEDAD2", "grad", "#DEDAD2"]} />
+                <Bloom className="pb" petal="x" fills={["#DEDAD2", "grad", "#DEDAD2", "#DEDAD2"]} />
                 <span className="lbl">03 · Content</span>
               </div>
               <div>

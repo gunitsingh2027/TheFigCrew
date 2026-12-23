@@ -46,10 +46,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;paddin
 .body{color:var(--g600);max-width:62ch}
 .dark .body{color:rgba(255,255,255,.66)}
 .num{font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:-.04em}
-.pill{display:inline-block;vertical-align:baseline;background:var(--glow);color:var(--ink);padding:0 .22em .2em;border-radius:999px;line-height:1;white-space:nowrap;position:relative}
-.pill.pill-flush{padding-left:0}
-.nobreak{display:inline}
-@media(min-width:390px){.nobreak{white-space:nowrap}}
+.pill{display:inline-block;vertical-align:middle;background:var(--glow);color:var(--ink);padding:.07em .26em;border-radius:999px;line-height:1;white-space:nowrap;position:relative}
 .pill.sun{background:var(--sunrise)}
 .dark .pill{color:var(--ink)}
 .muted{color:var(--g500)}
@@ -135,7 +132,6 @@ p{margin:0}
 /* Reveal states (JS adds .js on <html>) */
 .js [data-reveal]{opacity:0;transform:translateY(40px)}
 .js [data-split] .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em .05em .14em;margin:-.06em -.05em -.14em}
-.js [data-split] .w:has(.pill){vertical-align:baseline;padding:0;margin:0}
 .js [data-split] .w>span{display:inline-block}
 .lit .wd{opacity:.16;transition:none}
 

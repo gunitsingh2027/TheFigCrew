@@ -59,10 +59,8 @@ export default function HomePage() {
                 Growth advisors for founders
               </span>
               <h1 className="display" data-split="">
-                <span className="nobreak">
-                  {"Scalable "}
-                  <span className="pill">Growth</span>
-                </span>
+                {"Scalable "}
+                <span className="pill">Growth</span>
                 {" for Stalled Businesses."}
               </h1>
               <p className="lead" data-reveal="">
