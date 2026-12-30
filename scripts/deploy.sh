@@ -18,8 +18,9 @@ git fetch origin main
 git worktree add --force "$WT" origin/main --detach
 trap 'git worktree remove --force "$WT"' EXIT
 
-# Replace everything on main with the fresh build.
-find "$WT" -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+# Replace everything on main with the fresh build, except staging/ (that's the
+# unlisted preview build published separately by deploy-staging.sh).
+find "$WT" -mindepth 1 -maxdepth 1 ! -name .git ! -name staging -exec rm -rf {} +
 cp -R out/. "$WT"/
 
 cd "$WT"
